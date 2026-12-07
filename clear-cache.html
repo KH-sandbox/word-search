@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
 <title>Word Search - Cache Reset</title>
 <style>
 *{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff8ed;color:#263247;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
 main{width:100%;max-width:460px;background:white;border-radius:20px;padding:28px;box-shadow:0 8px 30px #26324718;text-align:center}
 h1{font-size:24px;margin-top:0}p{line-height:1.65}.note{background:#f2f8f3;border-radius:12px;padding:12px;font-size:14px}
-button{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer;background:#6855d9;color:white}
-button:disabled{opacity:.55;cursor:default}#openGame{background:#26966d}#openGame[hidden]{display:none}#status{font-weight:700;min-height:1.6em}
+button,.game-link{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer;background:#6855d9;color:white;text-decoration:none}
+button:disabled{opacity:.55;cursor:default}.game-link{background:#26966d}.game-link[hidden]{display:none}#status{font-weight:700;min-height:1.6em}
 </style>
 </head>
 <body>
 <main>
 <h1>🧹 ゲームのキャッシュクリア</h1>
-<p>ボタンを押すと、古いアプリ本体のキャッシュとService Workerを削除します。</p>
+<p>「キャッシュをクリアする」を押すと、古いアプリ本体のキャッシュとService Workerを削除します。</p>
 <p class="note">回答状況・発見済み単語はLocalStorageに保存されているため、この操作では削除しません。</p>
 <button id="clearButton" type="button">キャッシュをクリアする</button>
 <p id="status" aria-live="polite">まだ実行していません。</p>
-<button id="openGame" type="button" hidden>ゲームを開く</button>
+<a id="openGame" class="game-link" href="./?cache-reset=2" hidden>ゲームを開く（ここを押すまで移動しません）</a>
 <script>
 const clearButton=document.getElementById("clearButton");
 const openGame=document.getElementById("openGame");
@@ -36,15 +37,12 @@ clearButton.addEventListener("click",async()=>{
       const registrations=await navigator.serviceWorker.getRegistrations();
       await Promise.all(registrations.map(registration=>registration.unregister()));
     }
-    status.textContent="完了しました。回答状況は保持されています。";
+    status.textContent="完了しました。回答状況は保持されています。ゲームへは自動移動しません。";
     openGame.hidden=false;
   }catch(error){
     status.textContent="削除に失敗しました。もう一度お試しください。";
     clearButton.disabled=false;
   }
-});
-openGame.addEventListener("click",()=>{
-  location.href="./?cache-reset="+Date.now();
 });
 </script>
 </main>
