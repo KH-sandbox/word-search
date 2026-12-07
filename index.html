@@ -55,7 +55,7 @@ let previewCells = [];
 function loadState(){
   try{
     const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
-    return {completed:s.completed||{},currentId:s.currentId||null};
+    return {completed:s.completed||{},progress:s.progress||{},currentId:s.currentId||null};
   }catch(e){return {completed:{},currentId:null};}
 }
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
@@ -81,7 +81,7 @@ function render(){
     main.innerHTML='<section class="panel complete"><div class="emoji">🏆</div><h2>You found every word!</h2><p>All '+PUZZLES.length+' sheets are complete. Brilliant work!</p><p>Your progress is saved on this device.</p></section>';
     return;
   }
-  const found=state.completed[puzzle.id]?.words||[];
+  const found=state.progress[puzzle.id]||[];
   const count=found.length;
   let gridHtml="";
   puzzle.grid.forEach((row,r)=>row.split("").forEach((letter,c)=>{
@@ -90,7 +90,7 @@ function render(){
     gridHtml+='<div class="cell'+(isFound?' found':'')+'" data-r="'+r+'" data-c="'+c+'">'+letter+'</div>';
   }));
   const clues=puzzle.words.map(([word,clue],i)=>{
-    const done=found.includes(word);
+    const done=found.some(entry=>entry.word===word);
     return '<div class="clue'+(done?' done':'')+'"><span class="num">'+(i+1)+'</span><p>'+clue+'</p><span class="check">'+(done?'✓':'')+'</span></div>';
   }).join("");
   main.innerHTML='<section class="layout">'+
@@ -154,15 +154,16 @@ function checkSelection(cells){
   const p=currentPuzzle();if(!p)return;
   const letters=cells.map(x=>p.grid[x.r][x.c]).join("");
   const reversed=letters.split("").reverse().join("");
-  const found=state.completed[p.id]?.words||[];
-  const match=p.words.find(([word])=>(word===letters||word===reversed)&&!found.includes(word));
+  const found=state.progress[p.id]||[];
+  const match=p.words.find(([word])=>(word===letters||word===reversed)&&!found.some(entry=>entry.word===word));
   if(!match)return;
   const word=match[0];
   const allCells=(word===letters?cells:[...cells].reverse()).map(x=>x.key);
-  const nextFound=found.concat(word);
-  state.completed[p.id]={date:state.completed[p.id]?.date||null,words:nextFound};
+  const nextFound=found.concat({word,cells:allCells});
+  state.progress[p.id]=nextFound;
   if(nextFound.length===10){
-    state.completed[p.id]={date:localDateKey(new Date()),words:nextFound};
+    state.completed[p.id]={date:localDateKey(new Date())};
+    delete state.progress[p.id];
   }
   saveState();render();
 }
