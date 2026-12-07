@@ -28,7 +28,7 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .cell.preview{background:#ffe39a;border-color:#efb83e;color:#754b00;box-shadow:0 0 0 2px #ffe9b8}.cell.found{background:#c9f3df;border-color:#54c78d;color:#147448;box-shadow:inset 0 0 0 1px #a8e8c5}.cell.found.multi{background:#cfe7ff;border-color:#73aaf5;color:#285fae}.feedback{min-height:24px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:850;color:#77839a}.feedback.good{color:#168454}.feedback.try{color:#c17b19}
 /* A tiny, short-lived confetti pop for each correct answer. */
 .confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-.confetti-piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:2px;background:var(--color);opacity:0;transform:translate(-50%,-50%) rotate(0deg);animation:confetti-pop 650ms cubic-bezier(.15,.7,.25,1) forwards}
+.confetti-piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:2px;background:var(--color);opacity:0;transform:translate(-50%,-50%) rotate(0deg);animation:confetti-pop 1050ms cubic-bezier(.12,.72,.18,1) forwards}
 @keyframes confetti-pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(1)}}
 @media(prefers-reduced-motion:reduce){.confetti-piece{animation:none;display:none}}
 .hint-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hint-head h2{margin:0;font-size:21px}.hint-head span{font-size:12px;color:var(--muted);font-weight:800}
@@ -182,23 +182,23 @@ function popConfetti(cells){
   const layer=document.createElement("div");
   layer.className="confetti-layer";
   const colors=["#ff6b8a","#ffc83d","#54c9a0","#62a8ff","#a987f5","#ff985c"];
-  for(let i=0;i<16;i++){
+  for(let i=0;i<22;i++){
     const piece=document.createElement("span");
     piece.className="confetti-piece";
-    const angle=(Math.PI*2*i/16)+(Math.random()-.5)*.35;
-    const distance=58+Math.random()*68;
+    const angle=(Math.PI*2*i/22)+(Math.random()-.5)*.35;
+    const distance=90+Math.random()*90;
     piece.style.setProperty("--x",centerX+"px");
     piece.style.setProperty("--y",centerY+"px");
     piece.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
     piece.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
     piece.style.setProperty("--spin",(180+Math.random()*540)+"deg");
-    piece.style.setProperty("--w",(6+Math.random()*4)+"px");
-    piece.style.setProperty("--h",(9+Math.random()*6)+"px");
+    piece.style.setProperty("--w",(10+Math.random()*7)+"px");
+    piece.style.setProperty("--h",(14+Math.random()*9)+"px");
     piece.style.setProperty("--color",colors[i%colors.length]);
     layer.appendChild(piece);
   }
   document.body.appendChild(layer);
-  window.setTimeout(()=>layer.remove(),750);
+  window.setTimeout(()=>layer.remove(),1150);
 }
 function setFeedback(message,type){
   const el=document.getElementById("feedback");if(!el)return;
