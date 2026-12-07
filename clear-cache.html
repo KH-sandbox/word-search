@@ -5,20 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Word Search - Cache Reset</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#fff8ed;color:#263247;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box}
-main{max-width:440px;background:white;border-radius:20px;padding:28px;box-shadow:0 8px 30px #26324718;text-align:center}
-h1{font-size:24px}p{line-height:1.6}#status{font-weight:700;color:#287b58}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#fff8ed;color:#263247;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
+main{width:100%;max-width:460px;background:white;border-radius:20px;padding:28px;box-shadow:0 8px 30px #26324718;text-align:center}
+h1{font-size:24px;margin-top:0}p{line-height:1.65}.note{background:#f2f8f3;border-radius:12px;padding:12px;font-size:14px}
+button{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer;background:#6855d9;color:white}
+button:disabled{opacity:.55;cursor:default}#openGame{background:#26966d}#openGame[hidden]{display:none}#status{font-weight:700;min-height:1.6em}
 </style>
 </head>
 <body>
 <main>
-<h1>🧹 ゲームのキャッシュを更新中</h1>
-<p id="status">古いアプリ本体と Service Worker を削除しています。</p>
-<p>回答状況は削除しません。</p>
-</main>
+<h1>🧹 ゲームのキャッシュクリア</h1>
+<p>ボタンを押すと、古いアプリ本体のキャッシュとService Workerを削除します。</p>
+<p class="note">回答状況・発見済み単語はLocalStorageに保存されているため、この操作では削除しません。</p>
+<button id="clearButton" type="button">キャッシュをクリアする</button>
+<p id="status" aria-live="polite">まだ実行していません。</p>
+<button id="openGame" type="button" hidden>ゲームを開く</button>
 <script>
-(async()=>{
-  const status=document.getElementById("status");
+const clearButton=document.getElementById("clearButton");
+const openGame=document.getElementById("openGame");
+const status=document.getElementById("status");
+clearButton.addEventListener("click",async()=>{
+  clearButton.disabled=true;
+  status.textContent="キャッシュを削除しています…";
   try{
     if("caches" in window){
       const keys=await caches.keys();
@@ -28,12 +36,17 @@ h1{font-size:24px}p{line-height:1.6}#status{font-weight:700;color:#287b58}
       const registrations=await navigator.serviceWorker.getRegistrations();
       await Promise.all(registrations.map(registration=>registration.unregister()));
     }
-    status.textContent="完了しました。最新版のゲームを開きます。";
-    setTimeout(()=>location.replace("./?cache-reset="+Date.now()),500);
+    status.textContent="完了しました。回答状況は保持されています。";
+    openGame.hidden=false;
   }catch(error){
-    status.textContent="自動更新に失敗しました。Safariで通常の再読み込みを試してください。";
+    status.textContent="削除に失敗しました。もう一度お試しください。";
+    clearButton.disabled=false;
   }
-})();
+});
+openGame.addEventListener("click",()=>{
+  location.href="./?cache-reset="+Date.now();
+});
 </script>
+</main>
 </body>
 </html>
