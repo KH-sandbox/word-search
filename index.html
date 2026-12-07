@@ -116,8 +116,23 @@ function playFanfare(){
 function playFireworkSound(){
   if(!soundEnabled||!audioContext)return;
   const t=audioContext.currentTime;
-  tone(420,t,.42,"sine",.035,95);
-  tone(180,t+.025,.3,"triangle",.018,65);
+  // A short, crisp noise burst gives a dry "pa!" instead of a low boom.
+  const length=Math.floor(audioContext.sampleRate*.14);
+  const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
+  const data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*(1-i/length);
+  const source=audioContext.createBufferSource();
+  const filter=audioContext.createBiquadFilter();
+  const gain=audioContext.createGain();
+  source.buffer=buffer;
+  filter.type="highpass";
+  filter.frequency.setValueAtTime(1100,t);
+  gain.gain.setValueAtTime(.0001,t);
+  gain.gain.exponentialRampToValueAtTime(.075,t+.004);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+.13);
+  source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);
+  source.start(t);source.stop(t+.145);
+  tone(1180,t,.075,"triangle",.035,520);
 }
 function playClickSound(){
   if(!soundEnabled||!audioContext)return;
