@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>Word Search - Reset Progress</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#fff8ed;color:#263247;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px}
+main{width:100%;max-width:480px;background:#fff;border-radius:22px;padding:30px;box-shadow:0 8px 30px #26324718;text-align:center}
+h1{font-size:25px;margin:0 0 16px}
+p{line-height:1.7}
+.warning{background:#fff3d8;border-radius:14px;padding:14px;font-size:14px;text-align:left}
+button,.game-link{display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none}
+button{background:#e45b52;color:white}
+button:disabled{opacity:.55;cursor:default}
+.game-link{background:#26966d;color:white}
+#status{font-weight:700;min-height:1.6em}
+</style>
+</head>
+<body>
+<main>
+<h1>🔄 回答状況のリセット</h1>
+<p>ゲームの回答状況を最初からやり直すためのページです。</p>
+<div class="warning">
+<strong>リセットされるもの</strong><br>
+・見つけた単語と途中までの回答<br>
+・クリア記録と完了状況<br><br>
+<strong>リセットされないもの</strong><br>
+・アプリのキャッシュとService Worker<br>
+・このページを開いているブラウザのほかのデータ
+</div>
+<p>リセットすると、現在の回答状況とクリア記録は元に戻せません。</p>
+<button id="resetButton" type="button">回答状況をリセットする</button>
+<p id="status" role="status" aria-live="polite">まだ実行していません。</p>
+<a class="game-link" href="./">ゲームに戻る</a>
+</main>
+<script>
+const STORAGE_KEY="wordSearchAdventure.v1";
+const resetButton=document.getElementById("resetButton");
+const status=document.getElementById("status");
+resetButton.addEventListener("click",()=>{
+  if(!window.confirm("見つけた単語・途中の回答・クリア記録をすべてリセットします。よろしいですか？"))return;
+  try{
+    localStorage.removeItem(STORAGE_KEY);
+    status.textContent="回答状況とクリア記録をリセットしました。ゲームに戻ると最初から始まります。";
+    resetButton.disabled=true;
+  }catch(error){
+    status.textContent="リセットできませんでした。ブラウザの保存設定を確認してください。";
+  }
+});
+</script>
+</body>
+</html>
