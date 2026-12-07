@@ -38,10 +38,7 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.tip{font-size:12px;color:var(--muted);line-height:1.4;max-width:65%}
 .next{border:0;border-radius:24px;padding:22px 64px;background:linear-gradient(135deg,#ffe45c,#ff9c45);color:#603800;font-weight:1000;font-size:clamp(26px,5vw,38px);letter-spacing:2px;box-shadow:0 8px 0 #e58a34,0 12px 24px #d77c3540;cursor:pointer}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(4px);box-shadow:0 4px 0 #e58a34}.completion-next{display:flex;justify-content:center;align-items:center;width:100%;padding:26px 12px 36px}.completion-next .next{min-width:min(78vw,360px)}
 .complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}.complete-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto 0;max-width:700px;text-align:left}.complete-item{background:#f4f8ff;border:1px solid #e1eafa;border-radius:14px;padding:12px}.complete-item strong{display:block;margin-bottom:6px}.complete-item span{font-size:12px;color:#52627a;line-height:1.6}
-.fireworks-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
-.firework-burst{position:absolute;left:var(--x);top:var(--y);width:1px;height:1px}
-.firework-spark{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:var(--color);opacity:0;box-shadow:0 0 12px 3px var(--color),0 0 24px var(--color);animation:firework-bloom 2400ms cubic-bezier(.12,.7,.2,1) forwards}.firework-spark::before{content:"";position:absolute;right:45%;top:50%;width:174px;height:4px;border-radius:99px;transform:translateY(-50%) rotate(var(--angle));transform-origin:right center;background:linear-gradient(90deg,transparent,var(--color));filter:blur(1px);opacity:.9}
-@keyframes firework-bloom{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
+.fireworks-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden;z-index:30}
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
@@ -310,60 +307,116 @@ function popConfetti(cells){
 let stopActiveFireworks=null;
 function popFireworks(){
   if(stopActiveFireworks)stopActiveFireworks();
-  const layer=document.createElement("div");
+  const layer=document.createElement("canvas");
   layer.className="fireworks-layer";
+  layer.setAttribute("aria-hidden","true");
   document.body.appendChild(layer);
-  const colors=["#ff477e","#ffc928","#42dfb0","#42a5ff","#ad75ff","#ff8b38","#fff36a"];
-  // A fixed, varied schedule keeps roughly 3–5 bursts visible at once.
+  const ctx=layer.getContext("2d");
+  if(!ctx){layer.remove();return;}
+  const colors=["#ffd45e","#ff8065","#6594f0","#58bd9a","#b18ae8","#f29abd"];
+  // Preserve the existing burst count, size, lifetime, spread and fixed launch cadence.
   const launchIntervals=[640,820,570,760,690,880,610,730];
   const burstDuration=2400;
-  let burstIndex=0;
+  const sparkCount=32;
+  const particles=[];
+  const rockets=[];
   let scheduleIndex=0;
   let timeoutId=null;
+  let frameId=0;
   let stopped=false;
-  function launchBurst(){
-    if(stopped)return;
-    playFireworkSound();
-    const burst=document.createElement("div");
-    burst.className="firework-burst";
-    const x=12+Math.random()*76;
-    const y=14+Math.random()*58;
-    burst.style.setProperty("--x",x+"vw");
-    burst.style.setProperty("--y",y+"vh");
-    const sparkCount=32;
+  let lastLaunch=0;
+  function resize(){
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    layer.width=Math.round(window.innerWidth*ratio);
+    layer.height=Math.round(window.innerHeight*ratio);
+    layer.style.width=window.innerWidth+"px";
+    layer.style.height=window.innerHeight+"px";
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+  }
+  resize();
+  window.addEventListener("resize",resize);
+  function explode(x,y){
     for(let i=0;i<sparkCount;i++){
-      const spark=document.createElement("span");
-      spark.className="firework-spark";
       const angle=(Math.PI*2*i/sparkCount)+(Math.random()-.5)*.1;
       const distance=145+Math.random()*115;
       const baseSize=11+Math.random()*9;
-      const sizeScale=[0.9,1,1.2][Math.floor(Math.random()*3)];
-      spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
-      spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
-      spark.style.setProperty("--angle",(angle*180/Math.PI)+"deg");
-      spark.style.setProperty("--size",(baseSize*sizeScale)+"px");
-      spark.style.setProperty("--color",colors[(i+burstIndex)%colors.length]);
-      burst.appendChild(spark);
+      const sizeScale=[.9,1,1.2][Math.floor(Math.random()*3)];
+      const speed=distance/75;
+      const life=burstDuration/16.67;
+      particles.push({
+        x,y,trail:[],vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+        life,maxLife:life,size:baseSize*sizeScale,
+        color:colors[Math.floor(Math.random()*colors.length)]
+      });
     }
-    layer.appendChild(burst);
-    window.setTimeout(()=>burst.remove(),burstDuration+150);
-    burstIndex++;
+  }
+  function launchBurst(){
+    if(stopped)return;
+    playFireworkSound();
+    const x=window.innerWidth*(.12+Math.random()*.76);
+    const targetY=window.innerHeight*(.14+Math.random()*.58);
+    rockets.push({
+      x,y:window.innerHeight+12,targetY,
+      speed:Math.max(7,(window.innerHeight+12-targetY)/48),
+      drift:(Math.random()-.5)*1.1,trail:[],
+      color:colors[Math.floor(Math.random()*colors.length)]
+    });
+    lastLaunch=performance.now();
+  }
+  function draw(){
+    if(stopped)return;
+    const width=window.innerWidth,height=window.innerHeight;
+    ctx.clearRect(0,0,width,height);
+    ctx.globalCompositeOperation="lighter";
+    for(let i=rockets.length-1;i>=0;i--){
+      const r=rockets[i];
+      r.trail.push({x:r.x,y:r.y});
+      if(r.trail.length>10)r.trail.shift();
+      r.x+=r.drift;r.y-=r.speed;
+      for(let j=1;j<r.trail.length;j++){
+        const a=r.trail[j-1],b=r.trail[j],strength=j/r.trail.length;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=r.color;ctx.globalAlpha=strength*.72;ctx.lineWidth=1+strength*2;ctx.stroke();
+      }
+      ctx.globalAlpha=.95;ctx.fillStyle="#fff7ca";
+      ctx.beginPath();ctx.arc(r.x,r.y,2.4,0,Math.PI*2);ctx.fill();
+      if(r.y<=r.targetY){explode(r.x,r.y);rockets.splice(i,1);}
+    }
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.x+=p.vx;p.y+=p.vy;p.vx*=.986;p.vy=p.vy*.988+.075;
+      p.trail.push({x:p.x,y:p.y});
+      if(p.trail.length>14)p.trail.shift();
+      p.life--;
+      const alpha=Math.max(0,p.life/p.maxLife);
+      for(let j=1;j<p.trail.length;j++){
+        const a=p.trail[j-1],b=p.trail[j],strength=j/p.trail.length;
+        ctx.globalAlpha=alpha*strength*.78;ctx.strokeStyle=p.color;
+        ctx.lineWidth=p.size*(.35+strength*.65);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+      ctx.globalAlpha=alpha;ctx.fillStyle="#fffef4";
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size*.72,0,Math.PI*2);ctx.fill();
+      if(p.life<=0)particles.splice(i,1);
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
+    frameId=requestAnimationFrame(draw);
   }
   launchBurst();
   function scheduleNextBurst(){
     if(stopped)return;
     const delay=launchIntervals[scheduleIndex%launchIntervals.length];
     scheduleIndex++;
-    timeoutId=window.setTimeout(()=>{
-      launchBurst();
-      scheduleNextBurst();
-    },delay);
+    timeoutId=window.setTimeout(()=>{launchBurst();scheduleNextBurst();},delay);
   }
+  frameId=requestAnimationFrame(draw);
   scheduleNextBurst();
   stopActiveFireworks=()=>{
     if(stopped)return;
     stopped=true;
     if(timeoutId!==null)window.clearTimeout(timeoutId);
+    if(frameId)cancelAnimationFrame(frameId);
+    window.removeEventListener("resize",resize);
     layer.remove();
     stopActiveFireworks=null;
   };
