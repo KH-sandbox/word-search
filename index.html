@@ -139,7 +139,7 @@ function render(){
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div></div></div></section>'+
     (count===10?'<div class="completion-next"><button class="next ready" id="nextBtn">NEXT →</button></div>':'');
   const nextBtn=document.getElementById("nextBtn");
-  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10)chooseNext();});
+  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10){if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
   setupGrid();
 }
 function getCellAtPoint(x,y){
@@ -230,39 +230,52 @@ function popConfetti(cells){
   document.body.appendChild(layer);
   window.setTimeout(()=>layer.remove(),1150);
 }
+let stopActiveFireworks=null;
 function popFireworks(){
+  if(stopActiveFireworks)stopActiveFireworks();
   const layer=document.createElement("div");
   layer.className="fireworks-layer";
   document.body.appendChild(layer);
   const colors=["#ff477e","#ffc928","#42dfb0","#42a5ff","#ad75ff","#ff8b38","#fff36a"];
-  const totalBursts=15;
   const launchInterval=520;
   const burstDuration=2400;
-  for(let burstIndex=0;burstIndex<totalBursts;burstIndex++){
-    window.setTimeout(()=>{
-      const burst=document.createElement("div");
-      burst.className="firework-burst";
-      const x=12+Math.random()*76;
-      const y=14+Math.random()*58;
-      burst.style.setProperty("--x",x+"vw");
-      burst.style.setProperty("--y",y+"vh");
-      const sparkCount=32;
-      for(let i=0;i<sparkCount;i++){
-        const spark=document.createElement("span");
-        spark.className="firework-spark";
-        const angle=(Math.PI*2*i/sparkCount)+(Math.random()-.5)*.1;
-        const distance=145+Math.random()*115;
-        spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
-        spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
-        spark.style.setProperty("--size",(11+Math.random()*9)+"px");
-        spark.style.setProperty("--color",colors[(i+burstIndex)%colors.length]);
-        burst.appendChild(spark);
-      }
-      layer.appendChild(burst);
-      window.setTimeout(()=>burst.remove(),burstDuration+150);
-    },burstIndex*launchInterval);
+  let burstIndex=0;
+  let stopped=false;
+  function launchBurst(){
+    if(stopped)return;
+    const burst=document.createElement("div");
+    burst.className="firework-burst";
+    const x=12+Math.random()*76;
+    const y=14+Math.random()*58;
+    burst.style.setProperty("--x",x+"vw");
+    burst.style.setProperty("--y",y+"vh");
+    const sparkCount=32;
+    for(let i=0;i<sparkCount;i++){
+      const spark=document.createElement("span");
+      spark.className="firework-spark";
+      const angle=(Math.PI*2*i/sparkCount)+(Math.random()-.5)*.1;
+      const distance=145+Math.random()*115;
+      const baseSize=11+Math.random()*9;
+      const sizeScale=[0.9,1,1.2][Math.floor(Math.random()*3)];
+      spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
+      spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
+      spark.style.setProperty("--size",(baseSize*sizeScale)+"px");
+      spark.style.setProperty("--color",colors[(i+burstIndex)%colors.length]);
+      burst.appendChild(spark);
+    }
+    layer.appendChild(burst);
+    window.setTimeout(()=>burst.remove(),burstDuration+150);
+    burstIndex++;
   }
-  window.setTimeout(()=>layer.remove(),(totalBursts-1)*launchInterval+burstDuration+300);
+  launchBurst();
+  const intervalId=window.setInterval(launchBurst,launchInterval);
+  stopActiveFireworks=()=>{
+    if(stopped)return;
+    stopped=true;
+    window.clearInterval(intervalId);
+    layer.remove();
+    stopActiveFireworks=null;
+  };
 }
 function setFeedback(message,type){
   const el=document.getElementById("feedback");if(!el)return;
