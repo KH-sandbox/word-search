@@ -76,7 +76,7 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 <div class="note">Find each word by dragging your finger in a straight line. Words can go in 8 directions.</div>
 </div>
 <script>
-const PUZZLES = [{"id":"animals-01","title":"ANIMALS","words":[["BIRD","This animal can fly and has feathers."],["FROG","This small green animal can jump."],["LION","This big cat has a mane."],["BEAR","This big, furry animal likes honey."],["MOUSE","This small animal has round ears and a long tail."],["DUCK","This bird can swim and says “quack”."],["TURTLE","This animal has a hard shell and moves slowly."],["SNAKE","This long animal has no legs and slithers."],["WHALE","This huge animal lives in the sea."],["SHARK","This sea animal has sharp teeth."]],"grid":["EVMKBIIRBK","YYJNPVMPLX","YJVWXIRRIJ","RWGKKETEOS","WHCZJRLLNH","FUSMSTAAYM","DRIBRBKHTW","VMOUSEUWSP","YLTGKAEHXK","IMAJVRFSDX"]},{"id":"food-01","title":"FOOD","words":[["MILK","A white drink that comes from cows."],["CHEESE","A yellow food made from milk."],["CAKE","A sweet food that is often baked."],["COOKIE","A small, round, sweet snack with chocolate chips."],["PIZZA","A round food with cheese and tomato sauce."],["JUICE","A drink made from fruit."],["WATER","We drink this when we are thirsty."],["BANANA","A long, yellow fruit."],["CARROT","A crunchy orange vegetable."],["TOMATO","A round, red fruit."]],"grid":["HLCBANANAW","JBQONTRDZX","OTAMOTXFZM","TIURHKJCIF","TIRMJUIHPV","YAFEILIELY","CAGCTLKEKB","KWEVGAKSBU","DPTZCPWENG","OQZDZOULPO"]},{"id":"home-school-01","title":"HOME & SCHOOL","words":[["HOUSE","A place where you live."],["SCHOOL","A place where children go to learn."],["CHAIR","You sit on this."],["TABLE","You can put books or food on this."],["DOOR","You open and close this to enter a room."],["BED","You sleep on this."],["CLOCK","This tells you what time it is."],["PHONE","You can use this to call someone."],["SHOE","You wear this on your foot."],["HAT","You wear this on your head."]],"grid":["GVKEPPUBED","CAQXSMHHOE","DHHTCHKOXV","LRIAHCRENB","OJHHOUSEAE","OMELOHFLFS","SQCOLQZBVJ","AMMNHGYALR","UEFSISGTCM","APNKDEXASL"]},{"id":"nature-weather-01","title":"NATURE & WEATHER","words":[["RAIN","Water that falls from the sky."],["SNOW","Cold, white flakes that fall from the sky."],["CLOUD","A white or grey shape that floats in the sky."],["SUN","This gives us light and warmth during the day."],["STAR","A bright point of light that we can see in the night sky."],["MOON","We can see this in the night sky. It can look round or like a crescent."],["BEACH","A place with sand where you can swim in the sea."],["RIVER","A natural stream of water that flows towards the sea or a lake."],["TREE","A tall plant with a trunk and branches."],["GRASS","Short, green plants that cover the ground."]],"grid":["JYXRATSUOA","NNUIISSSUN","UBOJNVESIC","UPYOGBEACH","NXWZMIRRLU","ARTTSSTGOF","DBKGWECIUX","CAEMCIKJDH","VWWICXRYRI","OXGETWONVF"]}];
+const PUZZLES = [{"id":"animals-01","title":"ANIMALS","words":[["BIRD","This animal can fly and has feathers."],["FROG","This small green animal can jump."],["LION","This big cat has a mane."],["BEAR","This big, furry animal likes honey."],["MOUSE","This small animal has round ears and a long tail."],["DUCK","This bird can swim and says “quack”."],["TURTLE","This animal has a hard shell and moves slowly."],["SNAKE","This long animal has no legs and slithers."],["WHALE","This huge animal lives in the sea."],["SHARK","This sea animal has sharp teeth."]],"grid":["FROGVRAEBE","ECLEDLIONK","MWFVEALWPA","TDOCGFHLBN","ZWUGFABSIS","CSOCLDPJRE","SHFEKDLGDS","XASMOTANIU","VRXELTRUTO","HKQTAHSGEM"]},{"id":"food-01","title":"FOOD","words":[["MILK","A white drink that comes from cows."],["CHEESE","A yellow food made from milk."],["CAKE","A sweet food that is often baked."],["COOKIE","A small, round, sweet snack with chocolate chips."],["PIZZA","A round food with cheese and tomato sauce."],["JUICE","A drink made from fruit."],["WATER","We drink this when we are thirsty."],["BANANA","A long, yellow fruit."],["CARROT","A crunchy orange vegetable."],["TOMATO","A round, red fruit."]],"grid":["HLCBANANAW","JBQONTRDZX","OTAMOTXFZM","TIURHKJCIF","TIRMJUIHPV","YAFEILIELY","CAGCTLKEKB","KWEVGAKSBU","DPTZCPWENG","OQZDZOULPO"]},{"id":"home-school-01","title":"HOME & SCHOOL","words":[["HOUSE","A place where you live."],["SCHOOL","A place where children go to learn."],["CHAIR","You sit on this."],["TABLE","You can put books or food on this."],["DOOR","You open and close this to enter a room."],["BED","You sleep on this."],["CLOCK","This tells you what time it is."],["PHONE","You can use this to call someone."],["SHOE","You wear this on your foot."],["HAT","You wear this on your head."]],"grid":["GVKEPPUBED","CAQXSMHHOE","DHHTCHKOXV","LRIAHCRENB","OJHHOUSEAE","OMELOHFLFS","SQCOLQZBVJ","AMMNHGYALR","UEFSISGTCM","APNKDEXASL"]},{"id":"nature-weather-01","title":"NATURE & WEATHER","words":[["RAIN","Water that falls from the sky."],["SNOW","Cold, white flakes that fall from the sky."],["CLOUD","A white or grey shape that floats in the sky."],["SUN","This gives us light and warmth during the day."],["STAR","A bright point of light that we can see in the night sky."],["MOON","We can see this in the night sky. It can look round or like a crescent."],["BEACH","A place with sand where you can swim in the sea."],["RIVER","A natural stream of water that flows towards the sea or a lake."],["TREE","A tall plant with a trunk and branches."],["GRASS","Short, green plants that cover the ground."]],"grid":["JYXRATSUOA","NNUIISSSUN","UBOJNVESIC","UPYOGBEACH","NXWZMIRRLU","ARTTSSTGOF","DBKGWECIUX","CAEMCIKJDH","VWWICXRYRI","OXGETWONVF"]}];
 // Temporarily expose only the ANIMALS sheet while debugging.
 PUZZLES.splice(1);
 const STORAGE_KEY = "wordSearchAdventure.v1";
@@ -237,9 +237,12 @@ function popFireworks(){
   layer.className="fireworks-layer";
   document.body.appendChild(layer);
   const colors=["#ff477e","#ffc928","#42dfb0","#42a5ff","#ad75ff","#ff8b38","#fff36a"];
-  const launchInterval=520;
+  // A fixed, varied schedule keeps roughly 3–5 bursts visible at once.
+  const launchIntervals=[640,820,570,760,690,880,610,730];
   const burstDuration=2400;
   let burstIndex=0;
+  let scheduleIndex=0;
+  let timeoutId=null;
   let stopped=false;
   function launchBurst(){
     if(stopped)return;
@@ -268,11 +271,20 @@ function popFireworks(){
     burstIndex++;
   }
   launchBurst();
-  const intervalId=window.setInterval(launchBurst,launchInterval);
+  function scheduleNextBurst(){
+    if(stopped)return;
+    const delay=launchIntervals[scheduleIndex%launchIntervals.length];
+    scheduleIndex++;
+    timeoutId=window.setTimeout(()=>{
+      launchBurst();
+      scheduleNextBurst();
+    },delay);
+  }
+  scheduleNextBurst();
   stopActiveFireworks=()=>{
     if(stopped)return;
     stopped=true;
-    window.clearInterval(intervalId);
+    if(timeoutId!==null)window.clearTimeout(timeoutId);
     layer.remove();
     stopActiveFireworks=null;
   };
