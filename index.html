@@ -35,12 +35,12 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .clues{display:grid;gap:8px}.clue{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px}
 .num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#e8e0ff;color:#684cc4;font-weight:1000;box-shadow:0 2px 0 #d5c9f6}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.tip{font-size:12px;color:var(--muted);line-height:1.4;max-width:65%}
-.next{border:0;border-radius:18px;padding:13px 22px;background:linear-gradient(135deg,#ffd84d,#ff985c);color:#603800;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #e58a34;opacity:.4;cursor:not-allowed}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(2px);box-shadow:0 2px 0 #e58a34}
+.next{border:0;border-radius:24px;padding:22px 64px;background:linear-gradient(135deg,#ffe45c,#ff9c45);color:#603800;font-weight:1000;font-size:clamp(26px,5vw,38px);letter-spacing:2px;box-shadow:0 8px 0 #e58a34,0 12px 24px #d77c3540;cursor:pointer}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(4px);box-shadow:0 4px 0 #e58a34}.completion-next{display:flex;justify-content:center;align-items:center;width:100%;padding:26px 12px 36px}.completion-next .next{min-width:min(78vw,360px)}
 .complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}.complete-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto 0;max-width:700px;text-align:left}.complete-item{background:#f4f8ff;border:1px solid #e1eafa;border-radius:14px;padding:12px}.complete-item strong{display:block;margin-bottom:6px}.complete-item span{font-size:12px;color:#52627a;line-height:1.6}
 .fireworks-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
 .firework-burst{position:absolute;left:var(--x);top:var(--y);width:1px;height:1px}
-.firework-spark{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:var(--color);opacity:0;box-shadow:0 0 7px var(--color);animation:firework-bloom 1100ms cubic-bezier(.12,.7,.2,1) forwards}
-@keyframes firework-bloom{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+.firework-spark{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:var(--color);opacity:0;box-shadow:0 0 12px 3px var(--color),0 0 24px var(--color);animation:firework-bloom 1550ms cubic-bezier(.12,.7,.2,1) forwards}
+@keyframes firework-bloom{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12)}}
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
@@ -133,8 +133,8 @@ function render(){
     '<div class="panel"><div class="topline"><span class="tag">SHEET '+(PUZZLES.indexOf(puzzle)+1)+' / '+PUZZLES.length+'</span><span class="progress">'+count+' / 10 FOUND</span></div>'+
     '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+({"ANIMALS":"🐾 ","FOOD":"🍓 ","HOME & SCHOOL":"🏡 ","NATURE & WEATHER":"🌈 "}[puzzle.title]||"⭐ ")+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
-    '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div>'+
-    (count===10?'<button class="next ready" id="nextBtn">NEXT →</button>':'')+'</div></div></section>';
+    '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div></div></div></section>'+
+    (count===10?'<div class="completion-next"><button class="next ready" id="nextBtn">NEXT →</button></div>':'');
   const nextBtn=document.getElementById("nextBtn");
   if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10)chooseNext();});
   setupGrid();
@@ -228,7 +228,6 @@ function popConfetti(cells){
   window.setTimeout(()=>layer.remove(),1150);
 }
 function popFireworks(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const layer=document.createElement("div");
   layer.className="fireworks-layer";
   const colors=["#ff6b8a","#ffc83d","#54c9a0","#62a8ff","#a987f5","#ff985c","#fff06a"];
@@ -246,18 +245,18 @@ function popFireworks(){
       const spark=document.createElement("span");
       spark.className="firework-spark";
       const angle=(Math.PI*2*i/24)+(Math.random()-.5)*.12;
-      const distance=48+Math.random()*68;
+      const distance=85+Math.random()*95;
       spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
       spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
-      spark.style.setProperty("--size",(5+Math.random()*5)+"px");
+      spark.style.setProperty("--size",(8+Math.random()*7)+"px");
       spark.style.setProperty("--color",colors[(i+burstIndex*2)%colors.length]);
-      spark.style.animationDelay=(burstIndex*130)+"ms";
+      spark.style.animationDelay=(burstIndex*180)+"ms";
       burst.appendChild(spark);
     }
     layer.appendChild(burst);
   });
   document.body.appendChild(layer);
-  window.setTimeout(()=>layer.remove(),1550);
+  window.setTimeout(()=>layer.remove(),2100);
 }
 function setFeedback(message,type){
   const el=document.getElementById("feedback");if(!el)return;
