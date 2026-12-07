@@ -40,6 +40,23 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
+/* Keep the board and all clues visible together on portrait tablets. */
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait){
+  .layout{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:10px;align-items:stretch}
+  .panel{padding:12px;border-radius:17px}
+  .grid{gap:2px}
+  .cell{border-radius:5px;font-size:clamp(12px,2.8vw,19px)}
+  .clues{grid-template-columns:1fr 1fr;gap:5px}
+  .clue{grid-template-columns:22px minmax(0,1fr) 14px;gap:4px;padding:6px;min-height:48px;border-radius:10px}
+  .num{width:21px;height:21px;border-radius:7px;font-size:11px}
+  .clue p{font-size:clamp(9px,1.45vw,11px);line-height:1.2}
+  .check{font-size:15px}
+  .hint-head h2{font-size:17px}
+  .hint-head span{font-size:10px}
+  .footer{position:static;display:block;margin-top:8px;padding:0}
+  .tip{max-width:none;font-size:10px}
+  .next{width:100%;margin-top:8px;padding:10px 12px;font-size:14px}
+}
 </style>
 </head>
 <body>
