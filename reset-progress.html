@@ -71,10 +71,7 @@ async function runReset(clearAnswers){
     resetCache.disabled=false;
   }
 }
-resetAll.addEventListener("click",()=>{
-  if(!window.confirm("回答状況・クリア記録・キャッシュをすべてリセットします。よろしいですか？"))return;
-  runReset(true);
-});
+resetAll.addEventListener("click",()=>runReset(true));
 resetCache.addEventListener("click",()=>runReset(false));
 </script>
 </main>
