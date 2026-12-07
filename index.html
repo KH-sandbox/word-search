@@ -152,6 +152,94 @@ document.getElementById("soundToggle").addEventListener("click",()=>{
 updateSoundButton();
 const PUZZLES = [{"id":"animals-01","title":"ANIMALS","words":[["BIRD","This animal can fly and has feathers."],["FROG","This small green animal can jump."],["LION","This big cat has a mane."],["BEAR","This big, furry animal likes honey."],["MOUSE","This small animal has round ears and a long tail."],["DUCK","This bird can swim and says “quack”."],["TURTLE","This animal has a hard shell and moves slowly."],["SNAKE","This long animal has no legs and slithers."],["WHALE","This huge animal lives in the sea."],["SHARK","This sea animal has sharp teeth."]],"grid":["NRDFKSQCLU","ROMELTRUTJ","TUIOSVJAAE","BIHLUSCDET","ZODZLSUWBB","ELAHWCEBIB","CGVSKKRGRG","KORKAFLZDE","PRBNLKRAHS","YFSLUUGUKB"]},{"id":"food-01","title":"FOOD","words":[["MILK","A white drink that comes from cows."],["CHEESE","A yellow food made from milk."],["CAKE","A sweet food that is often baked."],["COOKIE","A small, round, sweet snack with chocolate chips."],["PIZZA","A round food with cheese and tomato sauce."],["JUICE","A drink made from fruit."],["WATER","We drink this when we are thirsty."],["BANANA","A long, yellow fruit."],["CARROT","A crunchy orange vegetable."],["TOMATO","A round, red fruit."]],"grid":["HLCBANANAW","JBQONTRDZX","OTAMOTXFZM","TIURHKJCIF","TIRMJUIHPV","YAFEILIELY","CAGCTLKEKB","KWEVGAKSBU","DPTZCPWENG","OQZDZOULPO"]},{"id":"home-school-01","title":"HOME & SCHOOL","words":[["HOUSE","A place where you live."],["SCHOOL","A place where children go to learn."],["CHAIR","You sit on this."],["TABLE","You can put books or food on this."],["DOOR","You open and close this to enter a room."],["BED","You sleep on this."],["CLOCK","This tells you what time it is."],["PHONE","You can use this to call someone."],["SHOE","You wear this on your foot."],["HAT","You wear this on your head."]],"grid":["GVKEPPUBED","CAQXSMHHOE","DHHTCHKOXV","LRIAHCRENB","OJHHOUSEAE","OMELOHFLFS","SQCOLQZBVJ","AMMNHGYALR","UEFSISGTCM","APNKDEXASL"]},{"id":"nature-weather-01","title":"NATURE & WEATHER","words":[["RAIN","Water that falls from the sky."],["SNOW","Cold, white flakes that fall from the sky."],["CLOUD","A white or grey shape that floats in the sky."],["SUN","This gives us light and warmth during the day."],["STAR","A bright point of light that we can see in the night sky."],["MOON","We can see this in the night sky. It can look round or like a crescent."],["BEACH","A place with sand where you can swim in the sea."],["RIVER","A natural stream of water that flows towards the sea or a lake."],["TREE","A tall plant with a trunk and branches."],["GRASS","Short, green plants that cover the ground."]],"grid":["JYXRATSUOA","NNUIISSSUN","UBOJNVESIC","UPYOGBEACH","NXWZMIRRLU","ARTTSSTGOF","DBKGWECIUX","CAEMCIKJDH","VWWICXRYRI","OXGETWONVF"]}];
 // All 50 puzzle sheets are available.
+const EXTRA_THEMES = [
+["TRANSPORT", "BUS CAR TRAIN TRUCK TAXI BIKE BOAT PLANE SHIP SCOOTER"],
+["COLORS", "RED BLUE GREEN YELLOW ORANGE PURPLE PINK BLACK WHITE BROWN"],
+["SHAPES", "CIRCLE SQUARE TRIANGLE STAR HEART OVAL DIAMOND RECTANGLE CUBE LINE"],
+["NUMBERS", "ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN"],
+["BODY", "HEAD FACE EYES NOSE MOUTH EARS HAND ARM LEG FOOT"],
+["CLOTHES", "SHIRT PANTS DRESS SKIRT SOCKS SHOES COAT HAT GLOVES SCARF"],
+["TOYS", "DOLL BALL BLOCKS KITE YOYO PUZZLE ROBOT TRAIN TOP MARBLES"],
+["SPORTS", "SOCCER TENNIS RUGBY GOLF SKATE BOXING JUDO SWIM RACE DANCE"],
+["MUSIC", "PIANO DRUMS GUITAR VIOLIN FLUTE TRUMPET SONG BEAT MUSIC HARP"],
+["JOBS", "DOCTOR NURSE TEACHER FARMER BAKER PILOT CHEF ARTIST DRIVER CLERK"],
+["PLACES", "PARK ZOO FARM BEACH SHOP SCHOOL HOUSE BANK HOTEL MUSEUM"],
+["ROOMS", "KITCHEN BATHROOM BEDROOM GARAGE GARDEN ATTIC HALL STUDY PORCH SHED"],
+["FURNITURE", "SOFA DESK SHELF LAMP STOOL COUCH DRAWER MIRROR RUG PILLOW"],
+["KITCHEN", "PLATE BOWL SPOON FORK KNIFE CUP POT PAN OVEN KETTLE"],
+["FRUIT", "APPLE PEAR GRAPE PEACH PLUM MELON LEMON LIME MANGO CHERRY"],
+["VEGETABLES", "ONION POTATO BEANS PEAS CORN CELERY CABBAGE PUMPKIN RADISH PEPPER"],
+["BAKERY", "BREAD BAGEL MUFFIN DONUT PIE TART ROLL TOAST BUN PRETZEL"],
+["DRINKS", "WATER JUICE MILK TEA COCOA SHAKE SODA LEMONADE SMOOTHIE SOUP"],
+["BREAKFAST", "CEREAL TOAST EGG BACON PANCAKE WAFFLE YOGURT OATMEAL HONEY JAM"],
+["CAMPING", "TENT CAMPFIRE SLEEPING BAG TORCH MAP ROPE BACKPACK TRAIL WOOD FLASK"],
+["BEACH", "SHELL SAND TOWEL BUCKET SPADE CRAB WAVE SURF SUNSCREEN SANDAL"],
+["OCEAN", "CORAL OCTOPUS DOLPHIN SEAL SQUID TURTLE STARFISH SEAHORSE JELLYFISH CLAM"],
+["FOREST", "MOSS FERN ROOT BRANCH LEAF BARK ACORN PINE CONE STUMP VINE"],
+["FLOWERS", "ROSE TULIP DAISY LILY POPPY IRIS LOTUS VIOLET BLOSSOM PETAL"],
+["WEATHER", "STORM THUNDER LIGHTNING BREEZE FROST HAIL FOG RAINBOW DRIZZLE WIND"],
+["SPACE", "PLANET ROCKET COMET METEOR GALAXY ORBIT SATURN MARS VENUS NEBULA"],
+["EARTH", "MOUNTAIN VALLEY ISLAND DESERT CANYON VOLCANO CAVE OCEAN PLAIN CLIFF"],
+["SEASONS", "SPRING SUMMER AUTUMN WINTER SUNNY SNOWY BLOOM HARVEST FREEZE HEAT"],
+["TIME", "CLOCK MINUTE HOUR SECOND TODAY TOMORROW YESTERDAY MORNING EVENING NIGHT"],
+["SCHOOL THINGS", "PENCIL ERASER RULER CRAYON PAPER BOOK BAG DESK GLUE SCISSORS"],
+["CLASSROOM", "LESSON TEACHER PUPIL BOARD CHALK QUIZ TEST PAGE WORD NUMBER"],
+["GAMES", "CHESS CHECKERS CARDS DICE TAG HIDE SEEK BINGO DOMINOES PUZZLE"],
+["ACTIONS", "JUMP RUN WALK SKIP CLAP DANCE SING LAUGH SMILE WAVE"],
+["FEELINGS", "HAPPY SAD ANGRY SCARED PROUD CALM KIND BRAVE SHY EXCITED"],
+["FAMILY", "MOTHER FATHER SISTER BROTHER BABY GRANDMA GRANDPA AUNT UNCLE COUSIN"],
+["FRIENDS", "SHARE HELP TRUST PLAY TALK LISTEN KIND CARE TEAM PARTY HUG"],
+["BIRDS", "ROBIN EAGLE OWL CROW SWAN GOOSE HAWK DOVE HERON FINCH"],
+["BUGS", "ANT BEE FLY MOTH BEETLE SPIDER WORM SNAIL CRICKET WASP"],
+["FARM", "COW PIG GOAT SHEEP HORSE DONKEY CHICKEN ROOSTER DUCK TURKEY"],
+["WILD ANIMALS", "TIGER ZEBRA GIRAFFE MONKEY PANDA KOALA FOX WOLF DEER CAMEL"],
+["SEA LIFE", "WHALE SHARK RAY EEL SEAL CRAB SHRIMP LOBSTER MUSSEL CLAM"],
+["DINOSAURS", "REX RAPTOR STEGOSAUR TRICERATOPS BRONTOSAURUS FOSSIL CLAW TAIL BONE EGG"],
+["INSTRUMENTS", "CELLO BANJO SAXOPHONE HORN OBOE BASS TAMBOURINE CYMBAL HARMONICA ACCORDION"],
+["TOOLS", "HAMMER NAIL SAW DRILL WRENCH PLIERS SCREW BRUSH LADDER TAPE"],
+["BUILDING", "BRICK ROOF WALL WINDOW FLOOR STAIRS DOOR PIPE TILE BEAM"],
+["TRAVEL", "TICKET PASSPORT SUITCASE HOTEL MAP GUIDE CAMERA JOURNEY TRIP TRAIN"],
+["CLEANING", "BROOM MOP SOAP SPONGE BRUSH BUCKET CLOTH DUST TRASH TIDY"]
+];
+function makePuzzleGrid(words, seed){
+  let state=seed>>>0;
+  const rand=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
+  const dirs=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
+  for(let attempt=0;attempt<160;attempt++){
+    const grid=Array.from({length:10},()=>Array(10).fill(""));
+    const placements=[];
+    const ordered=words.map((w,i)=>({w,i})).sort((a,b)=>b.w.length-a.w.length);
+    let ok=true;
+    for(const item of ordered){
+      const preferred=[dirs[item.i%8],...dirs.filter((_,i)=>i!==item.i%8)];
+      let candidates=[];
+      for(const d of preferred){
+        for(let r=0;r<10;r++)for(let col=0;col<10;col++){
+          const er=r+d[0]*(item.w.length-1),ec=col+d[1]*(item.w.length-1);
+          if(er<0||er>=10||ec<0||ec>=10)continue;
+          let valid=true;
+          for(let k=0;k<item.w.length;k++){const v=grid[r+d[0]*k][col+d[1]*k];if(v&&v!==item.w[k]){valid=false;break;}}
+          if(valid)candidates.push({r,col,d});
+        }
+      }
+      if(!candidates.length){ok=false;break;}
+      const pick=candidates[Math.floor(rand()*candidates.length)];
+      const cells=[];
+      for(let k=0;k<item.w.length;k++){const rr=pick.r+pick.d[0]*k,cc=pick.col+pick.d[1]*k;grid[rr][cc]=item.w[k];cells.push(rr+","+cc);}
+      placements[item.i]=cells;
+    }
+    if(ok){
+      for(let r=0;r<10;r++)for(let col=0;col<10;col++)if(!grid[r][col])grid[r][col]="ABCDEFGHIJKLMNOPQRSTUVWXYZ"[Math.floor(rand()*26)];
+      return {grid:grid.map(row=>row.join("")),placements};
+    }
+  }
+  throw new Error("Could not place all words");
+}
+const EXTRA_PUZZLES=EXTRA_THEMES.map(([title,list],index)=>{
+  const words=list.split(" ");
+  return {id:"theme-"+String(index+5).padStart(2,"0"),title,words:words.map(w=>[w,"Find the "+title.toLowerCase()+" word: "+w.toLowerCase()+"." ]),...makePuzzleGrid(words,index+20261207)};
+});
+PUZZLES.push(...EXTRA_PUZZLES);
 const STORAGE_KEY = "wordSearchAdventure.v1";
 const DIRECTIONS = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
 let state = loadState();
@@ -163,7 +251,7 @@ function loadState(){
   try{
     const s=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
     return {completed:s.completed||{},progress:s.progress||{},currentId:s.currentId||null};
-  }catch(e){return {completed:{},currentId:null};}
+  }catch(e){return {completed:{},progress:{},currentId:null};}
 }
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
 function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
