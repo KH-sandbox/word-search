@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#fff7e8">
 <title>Word Search Adventure</title>
 <style>
-:root{color-scheme:light;--ink:#24304a;--muted:#69758c;--paper:#fffdf8;--line:#e6eaf0;--blue:#4b8df8;--green:#20a66a;--pink:#f16b9b;--yellow:#ffca55}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 8% 4%,#fff1c9 0,transparent 28%),radial-gradient(circle at 96% 18%,#e4f2ff 0,transparent 30%),#f6f7ff;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+:root{color-scheme:light;--ink:#24304a;--muted:#69758c;--paper:#fffdf8;--line:#e6eaf0;--blue:#4b8df8;--green:#20a66a;--pink:#f16b9b;--yellow:#ffca55;--purple:#8065d8;--orange:#ff9257}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 8% 4%,#ffe49a 0,transparent 30%),radial-gradient(circle at 96% 18%,#c9e8ff 0,transparent 32%),radial-gradient(circle at 78% 92%,#fbd3e7 0,transparent 28%),#f7f3ff;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
 body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 button{font:inherit;touch-action:manipulation}.app{max-width:1120px;margin:0 auto;padding:14px 0 26px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.brand{font-size:clamp(23px,4vw,34px);font-weight:1000;letter-spacing:-1px;color:#4c69c9;text-shadow:2px 2px #fff}
+.brand{font-size:clamp(23px,4vw,34px);font-weight:1000;letter-spacing:-1px;color:#684cc4;text-shadow:2px 2px #fff,4px 4px 0 #e4d9ff}.panel{background:rgba(255,255,255,.96);border:3px solid #fff;box-shadow:0 8px 0 #e6def8,0 13px 26px #5b78a526}
 .stats{display:flex;gap:8px}.stat{background:#fff;border:2px solid #e8edf6;border-radius:17px;padding:8px 14px;min-width:112px;box-shadow:0 4px 0 #e9edf5;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.stat strong{font-size:25px;line-height:1.25;color:#277dbe}
 .layout{display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(290px,.9fr);gap:16px;align-items:start}
 .panel{background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:24px;padding:clamp(13px,2.5vw,22px);box-shadow:0 8px 24px #5b78a51a}
@@ -19,16 +19,16 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .progressbar{height:10px;background:#edf1f6;border-radius:99px;overflow:hidden;margin:8px 0 16px}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#45c88c,#4c9df6);border-radius:99px;transition:width .2s}
 h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle{margin:0 0 14px;color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:610px;margin:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:contain}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f7f9ff;border:1.5px solid #dce5f1;border-radius:11px;font-size:clamp(14px,2.6vw,25px);font-weight:950;color:#293650;cursor:grab;position:relative;transition:background .09s,border-color .09s,transform .09s;box-shadow:0 2px 0 #e9eef8}.cell:active{cursor:grabbing}.cell.preview{transform:scale(.96)}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f7f9ff;border:1.5px solid #dce5f1;border-radius:11px;font-size:clamp(14px,2.6vw,25px);font-weight:950;color:#293650;cursor:grab;position:relative;transition:background .09s,border-color .09s,transform .09s;box-shadow:0 2px 0 #e9eef8}.cell:nth-child(5n+1){background:#fff3d5}.cell:nth-child(5n+2){background:#eaf7ff}.cell:nth-child(5n+3){background:#f4edff}.cell:nth-child(5n+4){background:#eaf9ef}.cell:nth-child(5n){background:#fff0f5}.cell:active{cursor:grabbing}.cell.preview{transform:scale(.96)}
 .cell.preview{background:#ffe39a;border-color:#efb83e;color:#754b00;box-shadow:0 0 0 2px #ffe9b8}.cell.found{background:#c9f3df;border-color:#54c78d;color:#147448;box-shadow:inset 0 0 0 1px #a8e8c5}.cell.found.multi{background:#cfe7ff;border-color:#73aaf5;color:#285fae}.feedback{min-height:24px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:850;color:#77839a}.feedback.good{color:#168454}.feedback.try{color:#c17b19}
 .hint-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hint-head h2{margin:0;font-size:21px}.hint-head span{font-size:12px;color:var(--muted);font-weight:800}
 .clues{display:grid;gap:8px}.clue{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px}
-.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eaf2ff;color:#3978d6;font-weight:1000}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
+.num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#e8e0ff;color:#684cc4;font-weight:1000;box-shadow:0 2px 0 #d5c9f6}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.tip{font-size:12px;color:var(--muted);line-height:1.4;max-width:65%}
-.next{border:0;border-radius:15px;padding:13px 22px;background:linear-gradient(135deg,#ffb83f,#ff8d56);color:#603800;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #e58a34;opacity:.4;cursor:not-allowed}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(2px);box-shadow:0 2px 0 #e58a34}
+.next{border:0;border-radius:18px;padding:13px 22px;background:linear-gradient(135deg,#ffd84d,#ff985c);color:#603800;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #e58a34;opacity:.4;cursor:not-allowed}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(2px);box-shadow:0 2px 0 #e58a34}
 .complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
-@media(max-width:760px){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
+@media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
 </style>
 </head>
@@ -95,7 +95,7 @@ function render(){
   }).join("");
   main.innerHTML='<section class="layout">'+
     '<div class="panel"><div class="topline"><span class="tag">SHEET '+(PUZZLES.indexOf(puzzle)+1)+' / '+PUZZLES.length+'</span><span class="progress">'+count+' / 10 FOUND</span></div>'+
-    '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
+    '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+({"ANIMALS":"🐾 ","FOOD":"🍓 ","HOME & SCHOOL":"🏡 ","NATURE & WEATHER":"🌈 "}[puzzle.title]||"⭐ ")+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div>'+
     '<button class="next'+(count===10?' ready':'')+'" id="nextBtn" '+(count===10?'':'disabled')+'>NEXT →</button></div></div></section>';
@@ -179,8 +179,8 @@ function checkSelection(cells){
     delete state.progress[p.id];
   }
   saveState();
-  setFeedback("Great! "+word+" found!","good");
   render();
+  setFeedback("🎉 Great! "+word+" found!","good");
   return true;
 }
 if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
