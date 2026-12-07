@@ -266,12 +266,11 @@ function setFeedback(message,type){
 function checkSelection(cells){
   const p=currentPuzzle();if(!p)return false;
   const letters=cells.map(x=>p.grid[x.r][x.c]).join("");
-  const reversed=letters.split("").reverse().join("");
   const found=state.progress[p.id]||[];
-  const match=p.words.find(([word])=>(word===letters||word===reversed)&&!found.some(entry=>entry.word===word));
+  const match=p.words.find(([word])=>word===letters&&!found.some(entry=>entry.word===word));
   if(!match)return false;
   const word=match[0];
-  const allCells=(word===letters?cells:[...cells].reverse()).map(x=>x.key);
+  const allCells=cells.map(x=>x.key);
   const nextFound=found.concat({word,cells:allCells});
   state.progress[p.id]=nextFound;
   if(nextFound.length===10){
