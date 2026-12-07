@@ -33,7 +33,7 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 @keyframes confetti-pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(1)}}
 @media(prefers-reduced-motion:reduce){.confetti-piece{animation:none;display:none}}
 .hint-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hint-head h2{margin:0;font-size:21px}.hint-head span{font-size:12px;color:var(--muted);font-weight:800}
-.clues{display:grid;gap:8px}.clue{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px}
+.clues{display:grid;gap:8px}.clue{appearance:none;width:100%;text-align:left;font:inherit;color:inherit;display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px;cursor:pointer}.clue:focus-visible{outline:3px solid #8b75df;outline-offset:2px}.answer{display:none;margin-top:6px;padding:4px 9px;border-radius:8px;background:#fff0bd;color:#76500a;font-weight:1000;letter-spacing:1px;width:max-content;max-width:100%}.clue.revealed .answer{display:block}.clue .check{justify-self:center}
 .num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#e8e0ff;color:#684cc4;font-weight:1000;box-shadow:0 2px 0 #d5c9f6}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.tip{font-size:12px;color:var(--muted);line-height:1.4;max-width:65%}
 .next{border:0;border-radius:24px;padding:22px 64px;background:linear-gradient(135deg,#ffe45c,#ff9c45);color:#603800;font-weight:1000;font-size:clamp(26px,5vw,38px);letter-spacing:2px;box-shadow:0 8px 0 #e58a34,0 12px 24px #d77c3540;cursor:pointer}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(4px);box-shadow:0 4px 0 #e58a34}.completion-next{display:flex;justify-content:center;align-items:center;width:100%;padding:26px 12px 36px}.completion-next .next{min-width:min(78vw,360px)}
@@ -214,7 +214,7 @@ function render(){
   }));
   const clues=puzzle.words.map(([word,clue],i)=>{
     const done=found.some(entry=>entry.word===word);
-    return '<div class="clue'+(done?' done':'')+'"><span class="num">'+(i+1)+'</span><p>'+clue+'</p><span class="check">'+(done?'✓':'')+'</span></div>';
+    return '<button type="button" class="clue'+(done?' done':'')+'" aria-expanded="false" aria-label="Hint '+(i+1)+': '+clue+'. Tap to reveal the answer."><span class="num">'+(i+1)+'</span><p>'+clue+'<span class="answer">'+word+'</span></p><span class="check">'+(done?'✓':'')+'</span></button>';
   }).join("");
   main.innerHTML='<section class="layout">'+
     '<div class="panel"><div class="topline"><span class="tag">SHEET '+(PUZZLES.indexOf(puzzle)+1)+' / '+PUZZLES.length+'</span><span class="progress">'+count+' / 10 FOUND</span></div>'+
@@ -222,6 +222,11 @@ function render(){
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div></div></div></section>'+
     (count===10?'<div class="completion-next"><button class="next ready" id="nextBtn">NEXT →</button></div>':'');
+  document.querySelectorAll(".clue").forEach(button=>button.addEventListener("click",()=>{
+    const revealed=button.classList.toggle("revealed");
+    button.setAttribute("aria-expanded",String(revealed));
+    button.setAttribute("aria-label",button.getAttribute("aria-label").replace(revealed?". Tap to reveal the answer.":". Tap to hide the answer.",revealed?". Tap to hide the answer.":". Tap to reveal the answer."));
+  }));
   const nextBtn=document.getElementById("nextBtn");
   if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10){playClickSound();if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
   setupGrid();
