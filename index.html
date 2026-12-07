@@ -7,7 +7,7 @@
 <title>Word Search Adventure</title>
 <style>
 :root{color-scheme:light;--ink:#24304a;--muted:#69758c;--paper:#fffdf8;--line:#e6eaf0;--blue:#4b8df8;--green:#20a66a;--pink:#f16b9b;--yellow:#ffca55}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:linear-gradient(145deg,#fff8e8,#eff8ff 60%,#f7f0ff);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 8% 4%,#fff1c9 0,transparent 28%),radial-gradient(circle at 96% 18%,#e4f2ff 0,transparent 30%),#f6f7ff;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
 body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 button{font:inherit;touch-action:manipulation}.app{max-width:1120px;margin:0 auto;padding:14px 0 26px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
@@ -18,9 +18,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;fl
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tag{display:inline-flex;align-items:center;border-radius:999px;background:#fff0c8;color:#94610b;font-weight:900;padding:6px 12px;font-size:12px}.progress{font-weight:900;color:#64718b;font-size:14px}
 .progressbar{height:10px;background:#edf1f6;border-radius:99px;overflow:hidden;margin:8px 0 16px}.progressbar span{display:block;height:100%;background:linear-gradient(90deg,#45c88c,#4c9df6);border-radius:99px;transition:width .2s}
 h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle{margin:0 0 14px;color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;max-width:610px;margin:auto;user-select:none;-webkit-user-select:none;touch-action:none}
-.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f8fbff;border:1.5px solid #dce5f1;border-radius:9px;font-size:clamp(14px,2.6vw,25px);font-weight:900;color:#293650;cursor:crosshair;position:relative;transition:background .08s,border-color .08s}
-.cell.preview{background:#fff0b7;border-color:#f2bd45}.cell.found{background:#c9f3df;border-color:#54c78d;color:#147448}.cell.found.multi{background:#cfe7ff;border-color:#73aaf5;color:#285fae}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:610px;margin:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:contain}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f7f9ff;border:1.5px solid #dce5f1;border-radius:11px;font-size:clamp(14px,2.6vw,25px);font-weight:950;color:#293650;cursor:grab;position:relative;transition:background .09s,border-color .09s,transform .09s;box-shadow:0 2px 0 #e9eef8}.cell:active{cursor:grabbing}.cell.preview{transform:scale(.96)}
+.cell.preview{background:#ffe39a;border-color:#efb83e;color:#754b00;box-shadow:0 0 0 2px #ffe9b8}.cell.found{background:#c9f3df;border-color:#54c78d;color:#147448;box-shadow:inset 0 0 0 1px #a8e8c5}.cell.found.multi{background:#cfe7ff;border-color:#73aaf5;color:#285fae}.feedback{min-height:24px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:850;color:#77839a}.feedback.good{color:#168454}.feedback.try{color:#c17b19}
 .hint-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hint-head h2{margin:0;font-size:21px}.hint-head span{font-size:12px;color:var(--muted);font-weight:800}
 .clues{display:grid;gap:8px}.clue{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px}
 .num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eaf2ff;color:#3978d6;font-weight:1000}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
@@ -95,7 +95,7 @@ function render(){
   }).join("");
   main.innerHTML='<section class="layout">'+
     '<div class="panel"><div class="topline"><span class="tag">SHEET '+(PUZZLES.indexOf(puzzle)+1)+' / '+PUZZLES.length+'</span><span class="progress">'+count+' / 10 FOUND</span></div>'+
-    '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid">'+gridHtml+'</div></div>'+
+    '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div>'+
     '<button class="next'+(count===10?' ready':'')+'" id="nextBtn" '+(count===10?'':'disabled')+'>NEXT →</button></div></div></section>';
@@ -126,37 +126,50 @@ function showPreview(cells){
 function setupGrid(){
   const grid=document.getElementById("letterGrid");
   grid.addEventListener("pointerdown",e=>{
+    if(activePointer!==null)return;
     const cell=e.target.closest(".cell");if(!cell)return;
     e.preventDefault();activePointer=e.pointerId;grid.setPointerCapture(e.pointerId);
     dragStart={r:Number(cell.dataset.r),c:Number(cell.dataset.c)};
     showPreview([{key:dragStart.r+","+dragStart.c}]);
+    setFeedback("Keep going in a straight line.","");
   });
   grid.addEventListener("pointermove",e=>{
     if(activePointer!==e.pointerId||!dragStart)return;
     const cell=getCellAtPoint(e.clientX,e.clientY);if(!cell)return;
     const end={r:Number(cell.dataset.r),c:Number(cell.dataset.c)};
-    showPreview(lineBetween(dragStart,end));
+    const cells=lineBetween(dragStart,end);
+    showPreview(cells.length?cells:[{key:dragStart.r+","+dragStart.c}]);
+    if(!cells.length)setFeedback("Try a straight line.","try");
   });
-  const finish=e=>{
+  grid.addEventListener("pointerup",e=>{
     if(activePointer!==e.pointerId)return;
     const endCell=getCellAtPoint(e.clientX,e.clientY);
+    let valid=false;
     if(endCell&&dragStart){
       const end={r:Number(endCell.dataset.r),c:Number(endCell.dataset.c)};
       const cells=lineBetween(dragStart,end);
-      if(cells.length>1)checkSelection(cells);
+      if(cells.length>1)valid=checkSelection(cells);
     }
+    if(!valid && endCell)setFeedback("Not a word yet. Try another line!","try");
     activePointer=null;dragStart=null;clearPreview();
-  };
-  grid.addEventListener("pointerup",finish);
-  grid.addEventListener("pointercancel",finish);
+    try{grid.releasePointerCapture(e.pointerId)}catch(_){}
+  });
+  grid.addEventListener("pointercancel",e=>{
+    if(activePointer!==e.pointerId)return;
+    activePointer=null;dragStart=null;clearPreview();setFeedback("Try again.","");
+  });
+}
+function setFeedback(message,type){
+  const el=document.getElementById("feedback");if(!el)return;
+  el.textContent=message;el.className="feedback"+(type?" "+type:"");
 }
 function checkSelection(cells){
-  const p=currentPuzzle();if(!p)return;
+  const p=currentPuzzle();if(!p)return false;
   const letters=cells.map(x=>p.grid[x.r][x.c]).join("");
   const reversed=letters.split("").reverse().join("");
   const found=state.progress[p.id]||[];
   const match=p.words.find(([word])=>(word===letters||word===reversed)&&!found.some(entry=>entry.word===word));
-  if(!match)return;
+  if(!match)return false;
   const word=match[0];
   const allCells=(word===letters?cells:[...cells].reverse()).map(x=>x.key);
   const nextFound=found.concat({word,cells:allCells});
@@ -165,7 +178,10 @@ function checkSelection(cells){
     state.completed[p.id]={date:localDateKey(new Date())};
     delete state.progress[p.id];
   }
-  saveState();render();
+  saveState();
+  setFeedback("Great! "+word+" found!","good");
+  render();
+  return true;
 }
 if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
 </script>
