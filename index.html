@@ -17,7 +17,8 @@ body{padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 button{font:inherit;touch-action:manipulation}.app{max-width:1120px;margin:0 auto;padding:14px 0 26px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .brand{font-size:clamp(23px,4vw,34px);font-weight:1000;letter-spacing:-1px;color:#684cc4;text-shadow:2px 2px #fff,4px 4px 0 #e4d9ff}.panel{background:rgba(255,255,255,.96);border:3px solid #fff;box-shadow:0 8px 0 #e6def8,0 13px 26px #5b78a526}
-.stats{display:flex;gap:8px}.stat{background:#fff;border:2px solid #e8edf6;border-radius:17px;padding:8px 14px;min-width:112px;box-shadow:0 4px 0 #e9edf5;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.stat strong{font-size:25px;line-height:1.25;color:#277dbe}
+.stats{display:flex;gap:8px}
+.sound-toggle{border:2px solid #e6def8;border-radius:999px;background:#fff;padding:9px 13px;color:#5d4aa5;font-weight:900;font-size:12px;box-shadow:0 3px 0 #e6def8;cursor:pointer}.sound-toggle[aria-pressed="false"]{color:#7c8799;background:#f4f6fa;border-color:#e4e8ef;box-shadow:0 3px 0 #e4e8ef}.stat{background:#fff;border:2px solid #e8edf6;border-radius:17px;padding:8px 14px;min-width:112px;box-shadow:0 4px 0 #e9edf5;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.stat strong{font-size:25px;line-height:1.25;color:#277dbe}
 .layout{display:grid;grid-template-columns:minmax(280px,1.1fr) minmax(290px,.9fr);gap:16px;align-items:start}
 .panel{background:rgba(255,255,255,.94);border:2px solid #fff;border-radius:24px;padding:clamp(13px,2.5vw,22px);box-shadow:0 8px 24px #5b78a51a}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.tag{display:inline-flex;align-items:center;border-radius:999px;background:#fff0c8;color:#94610b;font-weight:900;padding:6px 12px;font-size:12px}.progress{font-weight:900;color:#64718b;font-size:14px}
@@ -71,11 +72,72 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
     <div class="stat"><small>Today</small><strong id="todayCount">0</strong></div>
     <div class="stat"><small>Total</small><strong id="totalCount">0</strong></div>
   </div>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">🔊 SE ON</button>
 </header>
 <main id="main"></main>
 <div class="note">Find each word by dragging your finger in a straight line. Words can go in 8 directions.</div>
 </div>
 <script>
+const SOUND_KEY="wordSearch.soundEnabled.v1";
+let soundEnabled=localStorage.getItem(SOUND_KEY)!=="off";
+let audioContext=null;
+function unlockAudio(){
+  if(!soundEnabled)return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  if(!audioContext)audioContext=new AudioContextClass();
+  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+}
+function tone(frequency,startTime,duration,type="sine",volume=.07,endFrequency=null){
+  if(!soundEnabled||!audioContext)return;
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  osc.type=type;
+  osc.frequency.setValueAtTime(frequency,startTime);
+  if(endFrequency)osc.frequency.exponentialRampToValueAtTime(endFrequency,startTime+duration);
+  gain.gain.setValueAtTime(.0001,startTime);
+  gain.gain.exponentialRampToValueAtTime(volume,startTime+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,startTime+duration);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start(startTime);osc.stop(startTime+duration+.025);
+}
+function playCorrectSound(){
+  if(!soundEnabled||!audioContext)return;
+  const t=audioContext.currentTime;
+  tone(660,t,.12,"sine",.055);
+  tone(880,t+.09,.18,"triangle",.06);
+}
+function playFanfare(){
+  if(!soundEnabled||!audioContext)return;
+  const t=audioContext.currentTime;
+  [523,659,784,1047].forEach((f,i)=>tone(f,t+i*.13,.34,"triangle",.065));
+  tone(1319,t+.56,.62,"sine",.045);
+}
+function playFireworkSound(){
+  if(!soundEnabled||!audioContext)return;
+  const t=audioContext.currentTime;
+  tone(420,t,.42,"sine",.035,95);
+  tone(180,t+.025,.3,"triangle",.018,65);
+}
+function playClickSound(){
+  if(!soundEnabled||!audioContext)return;
+  tone(520,audioContext.currentTime,.055,"sine",.025);
+}
+function updateSoundButton(){
+  const button=document.getElementById("soundToggle");
+  if(!button)return;
+  button.textContent=soundEnabled?"🔊 SE ON":"🔇 SE OFF";
+  button.setAttribute("aria-pressed",String(soundEnabled));
+}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.getElementById("soundToggle").addEventListener("click",()=>{
+  soundEnabled=!soundEnabled;
+  localStorage.setItem(SOUND_KEY,soundEnabled?"on":"off");
+  if(soundEnabled)unlockAudio();
+  updateSoundButton();
+  if(soundEnabled)playClickSound();
+});
+updateSoundButton();
 const PUZZLES = [{"id":"animals-01","title":"ANIMALS","words":[["BIRD","This animal can fly and has feathers."],["FROG","This small green animal can jump."],["LION","This big cat has a mane."],["BEAR","This big, furry animal likes honey."],["MOUSE","This small animal has round ears and a long tail."],["DUCK","This bird can swim and says “quack”."],["TURTLE","This animal has a hard shell and moves slowly."],["SNAKE","This long animal has no legs and slithers."],["WHALE","This huge animal lives in the sea."],["SHARK","This sea animal has sharp teeth."]],"grid":["NRDFKSQCLU","ROMELTRUTJ","TUIOSVJAAE","BIHLUSCDET","ZODZLSUWBB","ELAHWCEBIB","CGVSKKRGRG","KORKAFLZDE","PRBNLKRAHS","YFSLUUGUKB"]},{"id":"food-01","title":"FOOD","words":[["MILK","A white drink that comes from cows."],["CHEESE","A yellow food made from milk."],["CAKE","A sweet food that is often baked."],["COOKIE","A small, round, sweet snack with chocolate chips."],["PIZZA","A round food with cheese and tomato sauce."],["JUICE","A drink made from fruit."],["WATER","We drink this when we are thirsty."],["BANANA","A long, yellow fruit."],["CARROT","A crunchy orange vegetable."],["TOMATO","A round, red fruit."]],"grid":["HLCBANANAW","JBQONTRDZX","OTAMOTXFZM","TIURHKJCIF","TIRMJUIHPV","YAFEILIELY","CAGCTLKEKB","KWEVGAKSBU","DPTZCPWENG","OQZDZOULPO"]},{"id":"home-school-01","title":"HOME & SCHOOL","words":[["HOUSE","A place where you live."],["SCHOOL","A place where children go to learn."],["CHAIR","You sit on this."],["TABLE","You can put books or food on this."],["DOOR","You open and close this to enter a room."],["BED","You sleep on this."],["CLOCK","This tells you what time it is."],["PHONE","You can use this to call someone."],["SHOE","You wear this on your foot."],["HAT","You wear this on your head."]],"grid":["GVKEPPUBED","CAQXSMHHOE","DHHTCHKOXV","LRIAHCRENB","OJHHOUSEAE","OMELOHFLFS","SQCOLQZBVJ","AMMNHGYALR","UEFSISGTCM","APNKDEXASL"]},{"id":"nature-weather-01","title":"NATURE & WEATHER","words":[["RAIN","Water that falls from the sky."],["SNOW","Cold, white flakes that fall from the sky."],["CLOUD","A white or grey shape that floats in the sky."],["SUN","This gives us light and warmth during the day."],["STAR","A bright point of light that we can see in the night sky."],["MOON","We can see this in the night sky. It can look round or like a crescent."],["BEACH","A place with sand where you can swim in the sea."],["RIVER","A natural stream of water that flows towards the sea or a lake."],["TREE","A tall plant with a trunk and branches."],["GRASS","Short, green plants that cover the ground."]],"grid":["JYXRATSUOA","NNUIISSSUN","UBOJNVESIC","UPYOGBEACH","NXWZMIRRLU","ARTTSSTGOF","DBKGWECIUX","CAEMCIKJDH","VWWICXRYRI","OXGETWONVF"]}];
 // Temporarily expose only the ANIMALS sheet while debugging.
 PUZZLES.splice(1);
@@ -139,7 +201,7 @@ function render(){
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div></div></div></section>'+
     (count===10?'<div class="completion-next"><button class="next ready" id="nextBtn">NEXT →</button></div>':'');
   const nextBtn=document.getElementById("nextBtn");
-  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10){if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
+  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10){playClickSound();if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
   setupGrid();
 }
 function getCellAtPoint(x,y){
@@ -246,6 +308,7 @@ function popFireworks(){
   let stopped=false;
   function launchBurst(){
     if(stopped)return;
+    playFireworkSound();
     const burst=document.createElement("div");
     burst.className="firework-burst";
     const x=12+Math.random()*76;
@@ -314,9 +377,11 @@ function checkSelection(cells){
   render();
   if(nextFound.length===10){
     setFeedback("🎆 Amazing! You completed "+p.title+"!","good");
+    playFanfare();
     popFireworks();
   }else{
     setFeedback("🎉 Great! "+word+" found!","good");
+    playCorrectSound();
     popConfetti(cells);
   }
   return true;
