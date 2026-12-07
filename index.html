@@ -36,7 +36,11 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#e8e0ff;color:#684cc4;font-weight:1000;box-shadow:0 2px 0 #d5c9f6}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.tip{font-size:12px;color:var(--muted);line-height:1.4;max-width:65%}
 .next{border:0;border-radius:18px;padding:13px 22px;background:linear-gradient(135deg,#ffd84d,#ff985c);color:#603800;font-weight:1000;font-size:16px;box-shadow:0 4px 0 #e58a34;opacity:.4;cursor:not-allowed}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(2px);box-shadow:0 2px 0 #e58a34}
-.complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}
+.complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}.complete-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto 0;max-width:700px;text-align:left}.complete-item{background:#f4f8ff;border:1px solid #e1eafa;border-radius:14px;padding:12px}.complete-item strong{display:block;margin-bottom:6px}.complete-item span{font-size:12px;color:#52627a;line-height:1.6}
+.fireworks-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.firework-burst{position:absolute;left:var(--x);top:var(--y);width:1px;height:1px}
+.firework-spark{position:absolute;left:0;top:0;width:var(--size);height:var(--size);border-radius:50%;background:var(--color);opacity:0;box-shadow:0 0 7px var(--color);animation:firework-bloom 1100ms cubic-bezier(.12,.7,.2,1) forwards}
+@keyframes firework-bloom{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
@@ -105,10 +109,15 @@ function render(){
   const main=document.getElementById("main");
   const puzzle=currentPuzzle();
   if(!puzzle){
-    main.innerHTML='<section class="panel complete"><div class="emoji">🏆</div><h2>You found every word!</h2><p>All '+PUZZLES.length+' sheets are complete. Brilliant work!</p><p>Your progress is saved on this device.</p></section>';
+    const summary=PUZZLES.map(p=>{
+      const words=(state.completed[p.id]&&state.completed[p.id].words)||state.progress[p.id]||[];
+      const wordList=words.map(x=>x.word).join(" · ")||"Completed";
+      return '<div class="complete-item"><strong>'+p.title+'</strong><span>'+wordList+'</span></div>';
+    }).join("");
+    main.innerHTML='<section class="panel complete"><div class="emoji">🏆🎆</div><h2>You found every word!</h2><p>All '+PUZZLES.length+' sheets are complete. Your progress is saved on this device.</p><div class="complete-list">'+summary+'</div></section>';
     return;
   }
-  const found=state.progress[puzzle.id]||[];
+  const found=(state.completed[puzzle.id]&&state.completed[puzzle.id].words)||state.progress[puzzle.id]||[];
   const count=found.length;
   let gridHtml="";
   puzzle.grid.forEach((row,r)=>row.split("").forEach((letter,c)=>{
@@ -125,8 +134,9 @@ function render(){
     '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+({"ANIMALS":"🐾 ","FOOD":"🍓 ","HOME & SCHOOL":"🏡 ","NATURE & WEATHER":"🌈 "}[puzzle.title]||"⭐ ")+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
     '<div class="footer"><div class="tip">Drag from the first letter to the last. Look across, up, down and diagonally!</div>'+
-    '<button class="next'+(count===10?' ready':'')+'" id="nextBtn" '+(count===10?'':'disabled')+'>NEXT →</button></div></div></section>';
-  document.getElementById("nextBtn").addEventListener("click",()=>{if(count===10)chooseNext();});
+    (count===10?'<button class="next ready" id="nextBtn">NEXT →</button>':'')+'</div></div></section>';
+  const nextBtn=document.getElementById("nextBtn");
+  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10)chooseNext();});
   setupGrid();
 }
 function getCellAtPoint(x,y){
@@ -217,6 +227,38 @@ function popConfetti(cells){
   document.body.appendChild(layer);
   window.setTimeout(()=>layer.remove(),1150);
 }
+function popFireworks(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const layer=document.createElement("div");
+  layer.className="fireworks-layer";
+  const colors=["#ff6b8a","#ffc83d","#54c9a0","#62a8ff","#a987f5","#ff985c","#fff06a"];
+  const centers=[
+    {x:25+Math.random()*12,y:28+Math.random()*18},
+    {x:58+Math.random()*12,y:20+Math.random()*18},
+    {x:42+Math.random()*16,y:48+Math.random()*15}
+  ];
+  centers.forEach((center,burstIndex)=>{
+    const burst=document.createElement("div");
+    burst.className="firework-burst";
+    burst.style.setProperty("--x",center.x+"vw");
+    burst.style.setProperty("--y",center.y+"vh");
+    for(let i=0;i<24;i++){
+      const spark=document.createElement("span");
+      spark.className="firework-spark";
+      const angle=(Math.PI*2*i/24)+(Math.random()-.5)*.12;
+      const distance=48+Math.random()*68;
+      spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
+      spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
+      spark.style.setProperty("--size",(5+Math.random()*5)+"px");
+      spark.style.setProperty("--color",colors[(i+burstIndex*2)%colors.length]);
+      spark.style.animationDelay=(burstIndex*130)+"ms";
+      burst.appendChild(spark);
+    }
+    layer.appendChild(burst);
+  });
+  document.body.appendChild(layer);
+  window.setTimeout(()=>layer.remove(),1550);
+}
 function setFeedback(message,type){
   const el=document.getElementById("feedback");if(!el)return;
   el.textContent=message;el.className="feedback"+(type?" "+type:"");
@@ -233,13 +275,20 @@ function checkSelection(cells){
   const nextFound=found.concat({word,cells:allCells});
   state.progress[p.id]=nextFound;
   if(nextFound.length===10){
-    state.completed[p.id]={date:localDateKey(new Date())};
+    state.completed[p.id]={date:localDateKey(new Date()),words:nextFound};
     delete state.progress[p.id];
+  }else{
+    state.progress[p.id]=nextFound;
   }
   saveState();
   render();
-  setFeedback("🎉 Great! "+word+" found!","good");
-  popConfetti(cells);
+  if(nextFound.length===10){
+    setFeedback("🎆 Amazing! You completed "+p.title+"!","good");
+    popFireworks();
+  }else{
+    setFeedback("🎉 Great! "+word+" found!","good");
+    popConfetti(cells);
+  }
   return true;
 }
 if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
