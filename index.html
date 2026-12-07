@@ -151,12 +151,11 @@ document.getElementById("soundToggle").addEventListener("click",()=>{
 });
 updateSoundButton();
 const PUZZLES = [{"id":"animals-01","title":"ANIMALS","words":[["BIRD","This animal can fly and has feathers."],["FROG","This small green animal can jump."],["LION","This big cat has a mane."],["BEAR","This big, furry animal likes honey."],["MOUSE","This small animal has round ears and a long tail."],["DUCK","This bird can swim and says “quack”."],["TURTLE","This animal has a hard shell and moves slowly."],["SNAKE","This long animal has no legs and slithers."],["WHALE","This huge animal lives in the sea."],["SHARK","This sea animal has sharp teeth."]],"grid":["NRDFKSQCLU","ROMELTRUTJ","TUIOSVJAAE","BIHLUSCDET","ZODZLSUWBB","ELAHWCEBIB","CGVSKKRGRG","KORKAFLZDE","PRBNLKRAHS","YFSLUUGUKB"]},{"id":"food-01","title":"FOOD","words":[["MILK","A white drink that comes from cows."],["CHEESE","A yellow food made from milk."],["CAKE","A sweet food that is often baked."],["COOKIE","A small, round, sweet snack with chocolate chips."],["PIZZA","A round food with cheese and tomato sauce."],["JUICE","A drink made from fruit."],["WATER","We drink this when we are thirsty."],["BANANA","A long, yellow fruit."],["CARROT","A crunchy orange vegetable."],["TOMATO","A round, red fruit."]],"grid":["HLCBANANAW","JBQONTRDZX","OTAMOTXFZM","TIURHKJCIF","TIRMJUIHPV","YAFEILIELY","CAGCTLKEKB","KWEVGAKSBU","DPTZCPWENG","OQZDZOULPO"]},{"id":"home-school-01","title":"HOME & SCHOOL","words":[["HOUSE","A place where you live."],["SCHOOL","A place where children go to learn."],["CHAIR","You sit on this."],["TABLE","You can put books or food on this."],["DOOR","You open and close this to enter a room."],["BED","You sleep on this."],["CLOCK","This tells you what time it is."],["PHONE","You can use this to call someone."],["SHOE","You wear this on your foot."],["HAT","You wear this on your head."]],"grid":["GVKEPPUBED","CAQXSMHHOE","DHHTCHKOXV","LRIAHCRENB","OJHHOUSEAE","OMELOHFLFS","SQCOLQZBVJ","AMMNHGYALR","UEFSISGTCM","APNKDEXASL"]},{"id":"nature-weather-01","title":"NATURE & WEATHER","words":[["RAIN","Water that falls from the sky."],["SNOW","Cold, white flakes that fall from the sky."],["CLOUD","A white or grey shape that floats in the sky."],["SUN","This gives us light and warmth during the day."],["STAR","A bright point of light that we can see in the night sky."],["MOON","We can see this in the night sky. It can look round or like a crescent."],["BEACH","A place with sand where you can swim in the sea."],["RIVER","A natural stream of water that flows towards the sea or a lake."],["TREE","A tall plant with a trunk and branches."],["GRASS","Short, green plants that cover the ground."]],"grid":["JYXRATSUOA","NNUIISSSUN","UBOJNVESIC","UPYOGBEACH","NXWZMIRRLU","ARTTSSTGOF","DBKGWECIUX","CAEMCIKJDH","VWWICXRYRI","OXGETWONVF"]}];
-// Temporarily expose only the ANIMALS sheet while debugging.
-PUZZLES.splice(1);
+// All 50 puzzle sheets are available.
 const STORAGE_KEY = "wordSearchAdventure.v1";
 const DIRECTIONS = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
 let state = loadState();
-if(state.currentId && state.currentId !== "animals-01") state.currentId = null;
+const DAILY_SHEET_LIMIT = 5;
 let activePointer = null;
 let dragStart = null;
 let previewCells = [];
@@ -169,12 +168,16 @@ function loadState(){
 function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
 function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function completedEntries(){return PUZZLES.map(p=>state.completed[p.id]).filter(Boolean);}
-function updateStats(){
+function completedTodayCount(){
   const today=localDateKey(new Date());
-  document.getElementById("todayCount").textContent=completedEntries().filter(x=>x.date===today).length;
+  return completedEntries().filter(x=>x.date===today).length;
+}
+function updateStats(){
+  document.getElementById("todayCount").textContent=completedTodayCount();
   document.getElementById("totalCount").textContent=completedEntries().length;
 }
 function chooseNext(){
+  if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;saveState();render();return;}
   const remaining=PUZZLES.filter(p=>!state.completed[p.id]);
   if(!remaining.length){state.currentId=null;saveState();render();return;}
   const p=remaining[Math.floor(Math.random()*remaining.length)];
@@ -186,6 +189,10 @@ function render(){
   const main=document.getElementById("main");
   const puzzle=currentPuzzle();
   if(!puzzle){
+    if(completedTodayCount()>=DAILY_SHEET_LIMIT && PUZZLES.some(p=>!state.completed[p.id])){
+      main.innerHTML='<section class="panel complete"><div class="emoji">🌟</div><h2>Great work today!</h2><p>You have completed 5 word search sheets today. Come back tomorrow for 5 more!</p><p>Your progress is saved on this device.</p></section>';
+      return;
+    }
     const summary=PUZZLES.map(p=>{
       const words=(state.completed[p.id]&&state.completed[p.id].words)||state.progress[p.id]||[];
       const wordList=words.map(x=>x.word).join(" · ")||"Completed";
@@ -454,7 +461,7 @@ function checkSelection(cells){
   }
   return true;
 }
-if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
+if(!state.currentId||state.completed[state.currentId]){if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;render();}else chooseNext();}else render();
 if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
