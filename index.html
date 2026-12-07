@@ -169,10 +169,16 @@ function setupGrid(){
     activePointer=null;dragStart=null;clearPreview();setFeedback("Try again.","");
   });
 }
-function popConfetti(){
+function popConfetti(cells){
   const grid=document.getElementById("letterGrid");
-  if(!grid||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const rect=grid.getBoundingClientRect();
+  if(!grid||!cells||!cells.length||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const first=cells[0],last=cells[cells.length-1];
+  const firstEl=grid.querySelector('.cell[data-r="'+first.r+'"][data-c="'+first.c+'"]');
+  const lastEl=grid.querySelector('.cell[data-r="'+last.r+'"][data-c="'+last.c+'"]');
+  if(!firstEl||!lastEl)return;
+  const a=firstEl.getBoundingClientRect(),b=lastEl.getBoundingClientRect();
+  const centerX=((a.left+a.right)/2+(b.left+b.right)/2)/2;
+  const centerY=((a.top+a.bottom)/2+(b.top+b.bottom)/2)/2;
   const layer=document.createElement("div");
   layer.className="confetti-layer";
   const colors=["#ff6b8a","#ffc83d","#54c9a0","#62a8ff","#a987f5","#ff985c"];
@@ -181,8 +187,8 @@ function popConfetti(){
     piece.className="confetti-piece";
     const angle=(Math.PI*2*i/16)+(Math.random()-.5)*.35;
     const distance=35+Math.random()*48;
-    piece.style.setProperty("--x",(rect.left+rect.width/2)+"px");
-    piece.style.setProperty("--y",(rect.top+rect.height/2)+"px");
+    piece.style.setProperty("--x",centerX+"px");
+    piece.style.setProperty("--y",centerY+"px");
     piece.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
     piece.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
     piece.style.setProperty("--spin",(180+Math.random()*540)+"deg");
@@ -216,7 +222,7 @@ function checkSelection(cells){
   saveState();
   render();
   setFeedback("🎉 Great! "+word+" found!","good");
-  popConfetti();
+  popConfetti(cells);
   return true;
 }
 if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
