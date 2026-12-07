@@ -26,6 +26,11 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;max-width:610px;margin:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:contain}
 .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f7f9ff;border:1.5px solid #dce5f1;border-radius:11px;font-size:clamp(14px,2.6vw,25px);font-weight:950;color:#293650;cursor:grab;position:relative;transition:background .09s,border-color .09s,transform .09s;box-shadow:0 2px 0 #e9eef8}.cell:nth-child(5n+1){background:#fff3d5}.cell:nth-child(5n+2){background:#eaf7ff}.cell:nth-child(5n+3){background:#f4edff}.cell:nth-child(5n+4){background:#eaf9ef}.cell:nth-child(5n){background:#fff0f5}.cell:active{cursor:grabbing}.cell.preview{transform:scale(.96)}
 .cell.preview{background:#ffe39a;border-color:#efb83e;color:#754b00;box-shadow:0 0 0 2px #ffe9b8}.cell.found{background:#c9f3df;border-color:#54c78d;color:#147448;box-shadow:inset 0 0 0 1px #a8e8c5}.cell.found.multi{background:#cfe7ff;border-color:#73aaf5;color:#285fae}.feedback{min-height:24px;margin:10px 0 0;text-align:center;font-size:13px;font-weight:850;color:#77839a}.feedback.good{color:#168454}.feedback.try{color:#c17b19}
+/* A tiny, short-lived confetti pop for each correct answer. */
+.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti-piece{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:2px;background:var(--color);opacity:0;transform:translate(-50%,-50%) rotate(0deg);animation:confetti-pop 650ms cubic-bezier(.15,.7,.25,1) forwards}
+@keyframes confetti-pop{0%{opacity:0;transform:translate(-50%,-50%) rotate(0deg) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--spin)) scale(.85)}}
+@media(prefers-reduced-motion:reduce){.confetti-piece{animation:none;display:none}}
 .hint-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.hint-head h2{margin:0;font-size:21px}.hint-head span{font-size:12px;color:var(--muted);font-weight:800}
 .clues{display:grid;gap:8px}.clue{display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:9px;padding:10px 11px;border:1.5px solid #e9edf4;border-radius:14px;background:#fff;min-height:58px}
 .num{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:#e8e0ff;color:#684cc4;font-weight:1000;box-shadow:0 2px 0 #d5c9f6}.clue p{margin:0;font-size:14px;line-height:1.35;font-weight:650}.check{font-size:19px;color:var(--green);font-weight:1000}.clue.done{background:#effbf5;border-color:#bdebd2}.clue.done p{color:#789184;text-decoration:line-through}
@@ -164,6 +169,31 @@ function setupGrid(){
     activePointer=null;dragStart=null;clearPreview();setFeedback("Try again.","");
   });
 }
+function popConfetti(){
+  const grid=document.getElementById("letterGrid");
+  if(!grid||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const rect=grid.getBoundingClientRect();
+  const layer=document.createElement("div");
+  layer.className="confetti-layer";
+  const colors=["#ff6b8a","#ffc83d","#54c9a0","#62a8ff","#a987f5","#ff985c"];
+  for(let i=0;i<16;i++){
+    const piece=document.createElement("span");
+    piece.className="confetti-piece";
+    const angle=(Math.PI*2*i/16)+(Math.random()-.5)*.35;
+    const distance=35+Math.random()*48;
+    piece.style.setProperty("--x",(rect.left+rect.width/2)+"px");
+    piece.style.setProperty("--y",(rect.top+rect.height/2)+"px");
+    piece.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
+    piece.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
+    piece.style.setProperty("--spin",(180+Math.random()*540)+"deg");
+    piece.style.setProperty("--w",(4+Math.random()*3)+"px");
+    piece.style.setProperty("--h",(6+Math.random()*5)+"px");
+    piece.style.setProperty("--color",colors[i%colors.length]);
+    layer.appendChild(piece);
+  }
+  document.body.appendChild(layer);
+  window.setTimeout(()=>layer.remove(),750);
+}
 function setFeedback(message,type){
   const el=document.getElementById("feedback");if(!el)return;
   el.textContent=message;el.className="feedback"+(type?" "+type:"");
@@ -186,6 +216,7 @@ function checkSelection(cells){
   saveState();
   render();
   setFeedback("🎉 Great! "+word+" found!","good");
+  popConfetti();
   return true;
 }
 if(!state.currentId||state.completed[state.currentId])chooseNext();else render();
