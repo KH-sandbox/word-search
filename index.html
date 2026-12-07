@@ -45,7 +45,7 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
 /* Keep the board and all clues visible together on portrait tablets. */
-@media (min-width:600px) and (max-width:900px) and (orientation:portrait){
+@media (min-width:600px) and (max-width:900px) and (orientation:portrait) and (pointer:coarse) and (hover:none){
   .layout{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:10px;align-items:stretch}
   .panel{padding:12px;border-radius:17px}
   .grid{gap:2px}
