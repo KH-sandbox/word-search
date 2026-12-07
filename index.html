@@ -261,7 +261,8 @@ function popFireworks(){
       const baseSize=11+Math.random()*9;
       const sizeScale=[0.9,1,1.2][Math.floor(Math.random()*3)];
       spark.style.setProperty("--dx",(Math.cos(angle)*distance)+"px");
-      spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");\n      spark.style.setProperty("--angle",(angle*180/Math.PI)+"deg");
+      spark.style.setProperty("--dy",(Math.sin(angle)*distance)+"px");
+      spark.style.setProperty("--angle",(angle*180/Math.PI)+"deg");
       spark.style.setProperty("--size",(baseSize*sizeScale)+"px");
       spark.style.setProperty("--color",colors[(i+burstIndex)%colors.length]);
       burst.appendChild(spark);
