@@ -1,0 +1,32 @@
+# Current Handoff
+
+**Snapshot date:** 2026-12-08  
+**Repository:** `KH-sandbox/word-search`  
+**Branch:** `main`  
+**Live site:** https://kh-sandbox.github.io/word-search/
+
+## Product state
+50 themed sheets; ten target words and a 10×10 grid per sheet. Meaning-based English clues reveal/hide their answer on tap. Word selection uses eight straight-line directions and forward spelling order. Correct words trigger confetti; sheet completion triggers fanfare and looping fireworks. Sound can be toggled. Daily completion limit is five. Progress is stored locally in the browser.
+
+## Documentation map
+- `README.md`: overview and entry points.
+- `AGENTS.md`: agent instructions.
+- `docs/PROJECT_SPEC.md`: product behavior and theme list.
+- `docs/WORD_SELECTION_GUIDELINES.md`: vocabulary selection and balance.
+- `docs/CLUE_WRITING_GUIDELINES.md`: semantic clue rules.
+- `docs/PUZZLE_DATA.md`: schema and validation.
+- `docs/ARCHITECTURE.md`: source files and runtime behavior.
+- `docs/OPERATIONS.md`: local preview, QA, commit and deployment.
+
+## Known content QA issues
+A full grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE).
+
+The collection has repeated target words across sheets. Review under the reuse policy; cross-theme reuse is not automatically invalid.
+
+The data audit confirms 50 sheets, 500 target entries, 500 clues, ten words per sheet and 10×10 grids. Mechanical first-letter/letter-count clue templates are absent. This is not a claim that all clues have completed manual semantic review.
+
+## Verification boundary
+Static source/data inspection is possible. No physical iPad/iPhone test is claimed. No automated test suite is currently part of the repository.
+
+## Continue work
+Read `AGENTS.md`, inspect the current `main` branch, consult the document for the affected area, rerun relevant QA and update this handoff when project state or unresolved issues change.
