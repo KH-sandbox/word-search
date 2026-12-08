@@ -6,12 +6,12 @@ A touch-first English word-search game for a young learner, designed primarily f
 **Repository:** https://github.com/KH-sandbox/word-search
 
 ## Features
-- 50 themed sheets, 10 target words and a 10×10 grid per sheet.
+- Two learner modes: Da (10-year-old, 10 new sheets) and Ib (7-year-old, the existing 50 sheets). Each sheet has 10 target words and a 10×10 grid.
 - Meaning-based English clues; tap to reveal or hide the answer.
 - Drag from first letter to last in a straight line; eight directions are supported.
 - Confetti for correct answers; fanfare and looping fireworks on completion.
 - Sound-effects toggle; maximum five completed sheets per device-local calendar day.
-- Progress saved in the current browser.
+- Da and Ib progress is saved separately in the current browser.
 
 ## Documentation
 - [Agent instructions](AGENTS.md)
@@ -28,7 +28,7 @@ Static HTML, CSS and vanilla JavaScript; no build step or package installation. 
 
 ## Progress storage
 Progress is local to the browser/device; there is no account or synchronization.
-- Progress key: `wordSearchAdventure.v1`
+- Ib progress key: `wordSearchAdventure.v1` (existing records retained).\n- Da progress key: `wordSearchAdventure.da.v1`.\n- Selected mode key: `wordSearch.activeMode.v1`
 - Sound preference: `wordSearch.soundEnabled.v1`
 
 ## Reset tools
