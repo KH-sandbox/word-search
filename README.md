@@ -26,6 +26,12 @@ A touch-first English word-search game for a young learner, designed primarily f
 ## Local development
 Static HTML, CSS and vanilla JavaScript; no build step or package installation. Serve the repository root with a static HTTP server to test Service Worker behavior.
 
+## Learner modes
+- **Da:** 10-year-old mode with 10 sheets.
+- **Ib:** 7-year-old mode with the existing 50 sheets.
+- Switch with the Da / Ib control. The selected mode is remembered.
+- Progress, completion history and daily limit are independent for each mode.
+
 ## Progress storage
 Progress is local to the browser/device; there is no account or synchronization.
 - Ib progress key: `wordSearchAdventure.v1` (existing records retained).\n- Da progress key: `wordSearchAdventure.da.v1`.\n- Selected mode key: `wordSearch.activeMode.v1`
