@@ -12,8 +12,8 @@ Read this file and [README.md](README.md), then consult the relevant documents: 
 ## Content requirements
 - Follow [WORD_SELECTION_GUIDELINES.md](docs/WORD_SELECTION_GUIDELINES.md) for targets.
 - Follow [CLUE_WRITING_GUIDELINES.md](docs/CLUE_WRITING_GUIDELINES.md) for clues.
-- Follow [PUZZLE_DATA.md](docs/PUZZLE_DATA.md) for structure and validation.
-- Every clue must explain meaning. First-letter, letter-count, spelling-pattern and generic category-only clues are not acceptable.
+- Follow [PUZZLE_DATA.md](docs/PUZZLE_DATA.md) for structure, validation and per-sheet whole-grid placement distribution.
+- Every clue must explain meaning. First-letter, letter-count, spelling-pattern and generic category-only clues are not acceptable. Distribute each sheet's ten target words across all four grid regions and use the required 5 diagonal / 3 horizontal / 2 vertical placement mix; do not accept a technically valid but visibly clustered board.
 
 ## Product invariants
 - Preserve the separate collections: Da has 50 sheets for a 10-year-old; Ib has 50 sheets for a 7-year-old. Each sheet has ten distinct targets and a 10×10 grid.
