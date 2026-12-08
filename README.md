@@ -10,7 +10,7 @@ A touch-first English word-search game for a young learner, designed primarily f
 - Meaning-based English clues; tap to reveal or hide the answer.
 - Drag from first letter to last in a straight line; eight directions are supported.
 - Confetti for correct answers; fanfare and looping fireworks on completion.
-- Sound-effects toggle; maximum three completed sheets per learner mode per device-local calendar day.
+- Sound-effects toggle; maximum one completed sheet per learner mode per device-local calendar day.
 - Da and Ib progress is saved separately in the current browser.
 
 ## Documentation
