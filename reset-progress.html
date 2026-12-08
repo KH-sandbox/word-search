@@ -41,7 +41,7 @@ button:disabled{opacity:.55;cursor:default}
 <p id="status" role="status" aria-live="polite">まだ実行していません。</p>
 </main>
 <script>
-const STORAGE_KEY="wordSearchAdventure.v1";
+const STORAGE_KEYS=["wordSearchAdventure.v1","wordSearchAdventure.da.v1"];
 const resetAll=document.getElementById("resetAll");
 const resetCache=document.getElementById("resetCache");
 const status=document.getElementById("status");
@@ -61,7 +61,8 @@ async function runReset(clearAnswers){
   resetCache.disabled=true;
   status.textContent="キャッシュを削除しています…";
   try{
-    if(clearAnswers)localStorage.removeItem(STORAGE_KEY);
+    if(clearAnswers)STORAGE_KEYS.forEach(key=>localStorage.removeItem(key));
+    if(clearAnswers)localStorage.removeItem("wordSearch.activeMode.v1");
     await clearAppCache();
     status.textContent="完了しました。ゲームに戻ります…";
     window.location.replace("./?reset="+(clearAnswers?"all":"cache")+"-"+Date.now());
