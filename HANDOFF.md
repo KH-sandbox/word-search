@@ -28,7 +28,7 @@ Two modes: Da (10-year-old, 50 sheets) and Ib (7-year-old, 50 sheets). Each shee
 ## Known content QA issues
 A full grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE).
 
-The collection has repeated target words across sheets. Review under the reuse policy; cross-theme reuse is not automatically invalid.
+Da has nine repeated target terms across sheets, each used in distinct contexts; these are retained under the cross-theme reuse policy.
 
 Ib has 50 sheets, 500 target entries and 500 clues. Da has 50 sheets, 500 target entries and 500 clues. Every sheet has ten words and a 10×10 grid. All 50 Da grids were regenerated with the runtime-compatible seeded algorithm; every target appears exactly once. Da has nine cross-sheet repeated target terms, each used in distinct subject contexts: BALANCE, COMPASS, CONDUCTOR, FRICTION, JOINT, MINERAL, PATTERN, PREDATOR and SYMMETRY. This audit checks structure and grid placement; it is not a claim of independent native-speaker review.
 
