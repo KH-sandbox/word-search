@@ -4,6 +4,7 @@
 A private-use English vocabulary game for a young learner. It combines short meaning-based English clues with a letter-search activity. Interface and clue language should be accessible to an early elementary-school learner.
 
 ## Puzzle collection
+- Each learner mode has 50 themed sheets: Da for a 10-year-old and Ib for a 7-year-old.
 - 50 themed sheets; 10 target words per sheet.
 - One fixed 10×10 uppercase grid per sheet.
 - One English meaning clue per target.
