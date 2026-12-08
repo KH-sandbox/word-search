@@ -24,7 +24,7 @@ The player selects a straight contiguous line in one of eight directions. Letter
 After any word, clue, grid or placement change, audit all sheets.
 
 **Structure**
-- Ib has 50 puzzles and Da has 10; IDs are unique within each collection.
+- Ib and Da each have 50 puzzles; IDs are unique within each collection.
 - Exactly ten distinct targets per puzzle.
 - Exactly ten grid rows, each ten uppercase letters.
 - Exactly ten placement entries aligned with the word list.
@@ -44,6 +44,6 @@ After any word, clue, grid or placement change, audit all sheets.
 Do not call the data fully validated while any structural, placement, duplication, balance or clue-quality issue remains. Record unresolved defects in [HANDOFF.md](../HANDOFF.md).
 
 ## Current audit baseline
-Ib has 50 sheets, 500 target entries and 500 clues. Da has 10 sheets, 100 target entries and 100 clues. All sheets have ten words and 10×10 grids. No first-letter/letter-count mechanical clue templates remain.
+Ib and Da each have 50 sheets, 500 target entries and 500 clues. All sheets have ten words and 10×10 grids. Da's seeded generator was exercised for all 50 sheets; every target appears exactly once. Da includes nine cross-sheet repeated terms used in distinct contexts: BALANCE, COMPASS, CONDUCTOR, FRICTION, JOINT, MINERAL, PATTERN, PREDATOR and SYMMETRY. No first-letter/letter-count mechanical clue templates remain.
 
 A grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE). The collection also has repeated targets across sheets; review them under the reuse policy. Cross-theme reuse is not automatically invalid.
