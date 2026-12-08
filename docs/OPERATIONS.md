@@ -32,7 +32,7 @@ Distinguish static inspection from tests actually executed. Do not claim physica
 ## Pre-commit review
 Inspect the full diff, including documentation. Confirm scope, no unrelated puzzle-data changes, and no stale, duplicated, speculative or discussion-history documentation. Record known unresolved defects in [HANDOFF.md](../HANDOFF.md).
 
-## Publishing
+## Learner data and reset\n- Da and Ib progress are stored separately; switching modes must not alter the inactive profile.\n- Reset-all removes both progress keys and the saved mode preference. Cache-only reset preserves learner data.\n- The Service Worker app shell includes `da-puzzles.js`; bump its cache version when changing cached app resources.\n\n## Publishing
 GitHub Actions deploys the repository root to GitHub Pages on pushes to `main`.
 - Workflow: `.github/workflows/pages.yml`
 - Live site: https://kh-sandbox.github.io/word-search/
