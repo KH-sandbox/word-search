@@ -27,7 +27,7 @@ See [PUZZLE_DATA.md](PUZZLE_DATA.md) for the data contract.
 - Confetti celebrates individual answers; canvas fireworks loop after sheet completion until NEXT.
 
 ## Persistence
-Ib progress key: `wordSearchAdventure.v1` (existing data retained). Da progress key: `wordSearchAdventure.da.v1`. Selected mode key: `wordSearch.activeMode.v1`. Sound preference key: `wordSearch.soundEnabled.v1`. Progress is stored in browser LocalStorage and is device/browser-local. Completion dates use the device's local calendar date. Daily completion limit is five per learner mode. Switching modes loads only that learner's record. Do not change keys or saved data structure without a migration plan.
+Ib progress key: `wordSearchAdventure.v1` (existing data retained). Da progress key: `wordSearchAdventure.da.v1`. Selected mode key: `wordSearch.activeMode.v1`. Sound preference key: `wordSearch.soundEnabled.v1`. Progress is stored in browser LocalStorage and is device/browser-local. Completion dates use the device's local calendar date. The limit is three completed sheets per learner mode per local day, counted from all saved completion records for that mode. At the limit, startup, mode switching, grid answers and NEXT navigation are blocked; the last sheet ID and unfinished progress remain saved for the next day. Switching modes loads only that learner's record. Do not change keys or saved data structure without a migration plan.
 
 ## Offline and hosting
 The manifest enables standalone display. The Service Worker caches the app shell and serves cached resources when available; its cache name is versioned in `sw.js`. GitHub Actions deploys the repository root to GitHub Pages on pushes to `main`.
