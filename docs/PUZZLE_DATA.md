@@ -1,7 +1,7 @@
 # Puzzle Data Format and Validation
 
 ## Source location
-Puzzle data is in `index.html`: `PUZZLES` contains the first four sheets; `EXTRA_PUZZLES` contains the remaining 46 and is appended to it.
+Ib puzzle data is in `index.html`: the first four sheets plus 46 `EXTRA_PUZZLES` are assembled as `IB_PUZZLES`. Da word/clue sets and deterministic seeded grid generation are in `da-puzzles.js`; the generated grid is reproducible and checked for exactly one occurrence of each target.
 
 Each puzzle has a unique ID, title, ten word/clue pairs, a 10×10 uppercase grid and placement metadata.
 
@@ -24,7 +24,7 @@ The player selects a straight contiguous line in one of eight directions. Letter
 After any word, clue, grid or placement change, audit all sheets.
 
 **Structure**
-- Exactly 50 puzzles with unique IDs and titles.
+- Ib has 50 puzzles and Da has 10; IDs are unique within each collection.
 - Exactly ten distinct targets per puzzle.
 - Exactly ten grid rows, each ten uppercase letters.
 - Exactly ten placement entries aligned with the word list.
@@ -44,6 +44,6 @@ After any word, clue, grid or placement change, audit all sheets.
 Do not call the data fully validated while any structural, placement, duplication, balance or clue-quality issue remains. Record unresolved defects in [HANDOFF.md](../HANDOFF.md).
 
 ## Current audit baseline
-The current source has 50 sheets, 500 target entries and 500 clues. All sheets have ten words and 10×10 grids. No first-letter/letter-count mechanical clue templates remain.
+Ib has 50 sheets, 500 target entries and 500 clues. Da has 10 sheets, 100 target entries and 100 clues. All sheets have ten words and 10×10 grids. No first-letter/letter-count mechanical clue templates remain.
 
 A grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE). The collection also has repeated targets across sheets; review them under the reuse policy. Cross-theme reuse is not automatically invalid.
