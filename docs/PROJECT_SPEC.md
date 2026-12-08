@@ -69,7 +69,7 @@ Content rules are defined in [WORD_SELECTION_GUIDELINES.md](WORD_SELECTION_GUIDE
 Display current sheet, sheet progress, today's and lifetime completion counts. Mark found words in the grid and clue list. Correct words trigger confetti. Completing a sheet triggers fanfare and looping fireworks until NEXT. Provide sound on/off control; NEXT appears after all ten words are found.
 
 ## Progression and persistence
-Maximum five completed sheets per device-local calendar day, separately for each learner mode. Select randomly from sheets not yet completed; completed sheets are not selected again. Save in-progress words and completion records in separate browser LocalStorage records for Da and Ib. Progress is local to one browser/device; no account or synchronization.
+Maximum three completed sheets per device-local calendar day, separately for each learner mode. When a mode reaches its limit, block further play in that mode until the next local day; preserve any unfinished sheet progress and resume it the next day. Select randomly from sheets not yet completed; completed sheets are not selected again. Save in-progress words and completion records in separate browser LocalStorage records for Da and Ib. Progress is local to one browser/device; no account or synchronization.
 
 ## Reset utilities
 The reset page offers progress-plus-cache reset and cache-only reset. See [ARCHITECTURE.md](ARCHITECTURE.md) and [OPERATIONS.md](OPERATIONS.md).
