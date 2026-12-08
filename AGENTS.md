@@ -16,9 +16,9 @@ Read this file and [README.md](README.md), then consult the relevant documents: 
 - Every clue must explain meaning. First-letter, letter-count, spelling-pattern and generic category-only clues are not acceptable.
 
 ## Product invariants
-- Preserve 50 sheets, 10 distinct targets per sheet and 10×10 grids unless the user changes the specification.
+- Preserve the separate collections: Da has 10 sheets for a 10-year-old; Ib has the existing 50 sheets for a 7-year-old. Each sheet has ten distinct targets and a 10×10 grid.
 - Word selection is a straight line in one of eight directions, from first letter to last; reverse-order matching is unsupported.
-- Preserve LocalStorage keys `wordSearchAdventure.v1` and `wordSearch.soundEnabled.v1`; do not change keys or data shapes without a migration plan.
+- Preserve independent progress: Ib uses `wordSearchAdventure.v1`; Da uses `wordSearchAdventure.da.v1`; selected mode uses `wordSearch.activeMode.v1`. Never overwrite, merge or reset either profile when switching modes. Keep `wordSearch.soundEnabled.v1` unchanged.
 - Daily limit: five sheets, based on device-local calendar date.
 - Preserve touch usability and iPad portrait layout.
 - Do not delete or reset saved progress or existing data unless explicitly authorized.
