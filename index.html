@@ -163,7 +163,7 @@ const DA_PUZZLES = window.DA_PUZZLES_DATA;
 const MODE_STORAGE_KEYS = {Ib:"wordSearchAdventure.v1",Da:"wordSearchAdventure.da.v1"};
 const DIRECTIONS = [[0,1],[0,-1],[1,0],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]];
 let state = loadState();
-const DAILY_SHEET_LIMIT = 5;
+const DAILY_SHEET_LIMIT = 3;
 let activePointer = null;
 let dragStart = null;
 let previewCells = [];
@@ -180,14 +180,15 @@ function completedTodayCount(){
   const today=localDateKey(new Date());
   return completedEntries().filter(x=>x.date===today).length;
 }
+function dailyLimitReached(){return completedTodayCount()>=DAILY_SHEET_LIMIT;}
 function updateStats(){
   document.getElementById("todayCount").textContent=completedTodayCount();
   document.getElementById("totalCount").textContent=completedEntries().length;
   document.querySelectorAll("[data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
 }
-function switchMode(mode){if(mode===activeMode)return;activeMode=mode;localStorage.setItem("wordSearch.activeMode.v1",mode);PUZZLES=mode==="Da"?DA_PUZZLES:IB_PUZZLES;state=loadState();if(!state.currentId||state.completed[state.currentId]){state.currentId=null;if(completedTodayCount()<DAILY_SHEET_LIMIT)chooseNext();else{saveState();render();}}else render();}
+function switchMode(mode){if(mode===activeMode)return;activeMode=mode;localStorage.setItem("wordSearch.activeMode.v1",mode);PUZZLES=mode==="Da"?DA_PUZZLES:IB_PUZZLES;state=loadState();if(dailyLimitReached()){render();return;}if(!state.currentId||state.completed[state.currentId]){state.currentId=null;chooseNext();}else render();}
 function chooseNext(){
-  if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;saveState();render();return;}
+  if(dailyLimitReached()){render();return;}
   const remaining=PUZZLES.filter(p=>!state.completed[p.id]);
   if(!remaining.length){state.currentId=null;saveState();render();return;}
   const p=remaining[Math.floor(Math.random()*remaining.length)];
@@ -198,11 +199,11 @@ function render(){
   updateStats();
   const main=document.getElementById("main");
   const puzzle=currentPuzzle();
+  if(dailyLimitReached()){
+    main.innerHTML='<section class="panel complete"><div class="emoji">🌟</div><h2>Great work today!</h2><p>You have completed '+DAILY_SHEET_LIMIT+' sheets in '+activeMode+' mode today. Come back tomorrow for more!</p><p>Your unfinished sheet progress is saved. You can continue tomorrow.</p></section>';
+    return;
+  }
   if(!puzzle){
-    if(completedTodayCount()>=DAILY_SHEET_LIMIT && PUZZLES.some(p=>!state.completed[p.id])){
-      main.innerHTML='<section class="panel complete"><div class="emoji">🌟</div><h2>Great work today!</h2><p>You have completed 5 word search sheets today. Come back tomorrow for 5 more!</p><p>Your progress is saved on this device.</p></section>';
-      return;
-    }
     const summary=PUZZLES.map(p=>{
       const words=(state.completed[p.id]&&state.completed[p.id].words)||state.progress[p.id]||[];
       const wordList=words.map(x=>x.word).join(" · ")||"Completed";
@@ -235,7 +236,7 @@ function render(){
     button.setAttribute("aria-label",button.getAttribute("aria-label").replace(revealed?". Tap to reveal the answer.":". Tap to hide the answer.",revealed?". Tap to hide the answer.":". Tap to reveal the answer."));
   }));
   const nextBtn=document.getElementById("nextBtn");
-  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10){playClickSound();if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
+  if(nextBtn)nextBtn.addEventListener("click",()=>{if(count===10&&!dailyLimitReached()){playClickSound();if(stopActiveFireworks)stopActiveFireworks();chooseNext();}});
   setupGrid();
 }
 function getCellAtPoint(x,y){
@@ -448,6 +449,7 @@ function setFeedback(message,type){
   el.textContent=message;el.className="feedback"+(type?" "+type:"");
 }
 function checkSelection(cells){
+  if(dailyLimitReached()) { render(); return false; }
   const p=currentPuzzle();if(!p)return false;
   const letters=cells.map(x=>p.grid[x.r][x.c]).join("");
   const found=state.progress[p.id]||[];
@@ -478,7 +480,7 @@ function checkSelection(cells){
 }
 PUZZLES=activeMode==="Da"?DA_PUZZLES:IB_PUZZLES;
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>switchMode(b.dataset.mode)));
-if(!state.currentId||state.completed[state.currentId]){if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;render();}else chooseNext();}else render();
+if(dailyLimitReached()){render();}else if(!state.currentId||state.completed[state.currentId]){chooseNext();}else render();
 if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
