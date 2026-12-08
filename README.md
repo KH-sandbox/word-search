@@ -1,64 +1,39 @@
 # Word Search Adventure
 
-A touch-first English word-search game for a child, designed primarily for iPad.
+A touch-first English word-search game for a young learner, designed primarily for iPad.
 
-**Live game:** https://kh-sandbox.github.io/word-search/  
+**Game:** https://kh-sandbox.github.io/word-search/  
 **Repository:** https://github.com/KH-sandbox/word-search
 
-## Gameplay
+## Features
+- 50 themed sheets, 10 target words and a 10×10 grid per sheet.
+- Meaning-based English clues; tap to reveal or hide the answer.
+- Drag from first letter to last in a straight line; eight directions are supported.
+- Confetti for correct answers; fanfare and looping fireworks on completion.
+- Sound-effects toggle; maximum five completed sheets per device-local calendar day.
+- Progress saved in the current browser.
 
-- 50 fixed puzzle sheets; each sheet has 10 target words and a 10×10 letter grid.
-- Each target has a short English definition as its clue.
-- Tap a clue to reveal its answer; tap it again to hide the answer.
-- Find a word by dragging from its first letter to its last in a straight horizontal, vertical, or diagonal line. All eight directions are supported. Reverse-order selections do not count.
-- Found words are marked on the grid. Each correct answer triggers a short confetti effect.
-- Completing a sheet triggers a fanfare and looping fireworks. Press **NEXT** to continue.
-- Sound effects can be switched on or off.
-- At most five sheets can be completed per device-local calendar day. Uncompleted sheets are selected randomly; completed sheets are not selected again.
-- Today’s and lifetime completion counts are displayed.
+## Documentation
+- [Agent instructions](AGENTS.md)
+- [Project specification](docs/PROJECT_SPEC.md)
+- [Word selection guidelines](docs/WORD_SELECTION_GUIDELINES.md)
+- [Clue writing guidelines](docs/CLUE_WRITING_GUIDELINES.md)
+- [Puzzle data and validation](docs/PUZZLE_DATA.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development, QA and publishing](docs/OPERATIONS.md)
+- [Current handoff](HANDOFF.md)
 
-## Progress and device storage
+## Local development
+Static HTML, CSS and vanilla JavaScript; no build step or package installation. Serve the repository root with a static HTTP server to test Service Worker behavior.
 
-Progress is stored in the browser's LocalStorage on the current device. There is no account or server-side synchronization.
-
+## Progress storage
+Progress is local to the browser/device; there is no account or synchronization.
 - Progress key: `wordSearchAdventure.v1`
-- Sound preference key: `wordSearch.soundEnabled.v1`
-- Progress contains the completed-sheet records, in-progress found words, and current sheet ID.
-- Daily limits and completion dates use the device's local calendar date.
+- Sound preference: `wordSearch.soundEnabled.v1`
 
-Clearing website data or using another browser/device does not transfer progress.
+## Reset tools
+- [Reset progress and app cache](https://kh-sandbox.github.io/word-search/reset-progress.html)
+- [Clear app cache only](https://kh-sandbox.github.io/word-search/clear-cache.html)
 
-## Reset and cache tools
-
-- [Reset progress and app cache](https://kh-sandbox.github.io/word-search/reset-progress.html): clears saved answers/completions, Cache Storage, and Service Worker registrations, then returns to the game.
-- [Clear app cache only](https://kh-sandbox.github.io/word-search/clear-cache.html): removes Cache Storage and Service Worker registrations while preserving progress; the user chooses when to reopen the game.
-
-The Service Worker in `sw.js` caches the app shell for offline/repeat access. Its current cache name is `word-search-adventure-v2`.
-
-## Development
-
-This is a static client-side app. The game, puzzle data, styles, and interaction logic are in `index.html`. There is no build step or package installation.
-
-For local testing, serve the repository root with a static HTTP server. This allows Service Worker behavior to be tested; opening the file directly does not provide the same environment.
-
-### Puzzle data
-
-The 50 puzzle definitions are held in two arrays in `index.html`:
-
-- `PUZZLES`: the first four sheets.
-- `EXTRA_PUZZLES`: the remaining 46 sheets, appended to `PUZZLES`.
-
-Each puzzle has a unique `id`, a `title`, ten `[WORD, clue]` pairs, and a fixed 10×10 `grid`. Keep the grid and word list consistent. See [docs/PUZZLE_DATA.md](docs/PUZZLE_DATA.md) before editing puzzle content.
-
-### Deploy
-
-GitHub Actions deploys the repository root to GitHub Pages on every push to `main`, and can also be run manually:
-
-- Workflow: `.github/workflows/pages.yml`
-- [Deployment runs](https://github.com/KH-sandbox/word-search/actions)
-
-A change is not considered published until the corresponding Actions run has completed successfully and its **Deploy** step has succeeded.
-
-## Project instructions
-
-Read [AGENTS.md](AGENTS.md) before making changes. It defines the project invariants, validation expectations, and handoff/deployment procedure.
+## Publishing
+GitHub Actions deploys the repository root to GitHub Pages on pushes to `main`. A commit is published only after the matching workflow's Deploy step succeeds. See [OPERATIONS.md](docs/OPERATIONS.md).
