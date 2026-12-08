@@ -15,7 +15,7 @@ Static client-side web app using HTML, CSS and vanilla JavaScript. No server-sid
 | `.github/workflows/pages.yml` | GitHub Pages deployment |
 
 ## Puzzle data flow
-`IB_PUZZLES` contains the existing 50 sheets (`PUZZLES` plus `EXTRA_PUZZLES`). `da-puzzles.js` defines ten Da word/clue sets and builds reproducible 10×10 grids with a seeded generator; each target is checked for a single occurrence. `PUZZLES` points to the active learner's collection. Each puzzle contains words, clues, a fixed grid and intended placement coordinates. The renderer creates the current clue list and grid. A successful forward-order selection is saved; ten found words complete the sheet.
+`IB_PUZZLES` contains the existing 50 sheets (`PUZZLES` plus `EXTRA_PUZZLES`). `da-puzzles.js` defines 50 Da word/clue sets and builds reproducible 10×10 grids with a seeded generator; each target is checked for a single occurrence. `PUZZLES` points to the active learner's collection. Each puzzle contains words, clues, a fixed grid and intended placement coordinates. The renderer creates the current clue list and grid. A successful forward-order selection is saved; ten found words complete the sheet.
 
 See [PUZZLE_DATA.md](PUZZLE_DATA.md) for the data contract.
 
