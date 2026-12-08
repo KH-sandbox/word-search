@@ -178,7 +178,9 @@ function localDateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padSt
 function completedEntries(){return PUZZLES.map(p=>state.completed[p.id]).filter(Boolean);}
 function completedTodayCount(){
   const today=localDateKey(new Date());
-  return completedEntries().filter(x=>x.date===today).length;
+  // Count every saved completion record, including records for sheets not
+  // currently present in the active collection.
+  return Object.values(state.completed).filter(entry=>entry&&entry.date===today).length;
 }
 function dailyLimitReached(){return completedTodayCount()>=DAILY_SHEET_LIMIT;}
 function updateStats(){
