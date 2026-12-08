@@ -1,56 +1,49 @@
-# Puzzle Data Contract
+# Puzzle Data Format and Validation
 
-## Location and structure
+## Source location
+Puzzle data is in `index.html`: `PUZZLES` contains the first four sheets; `EXTRA_PUZZLES` contains the remaining 46 and is appended to it.
 
-Puzzle data lives in `index.html`:
+Each puzzle has a unique ID, title, ten word/clue pairs, a 10×10 uppercase grid and placement metadata.
 
-- `PUZZLES` contains the first four sheets.
-- `EXTRA_PUZZLES` contains the other 46 sheets and is appended with `PUZZLES.push(...EXTRA_PUZZLES)`.
-
-Each puzzle object has this shape:
-
+## Data shape
 ```js
 {
   id: "unique-id",
   title: "THEME",
-  words: [
-    ["WORD", "A concise English clue describing the word's meaning."]
-    // exactly ten entries
-  ],
-  grid: [
-    "ABCDEFGHIJ"
-    // exactly ten rows, each exactly ten uppercase letters
-  ]
+  words: [["WORD", "A meaning-based English clue."]],
+  grid: ["ABCDEFGHIJ"],
+  placements: [["0,0", "0,1", "0,2", "0,3"]]
 }
 ```
+The example shows the shape only. Each words array has exactly ten distinct targets. Each grid has ten strings of ten uppercase letters. Placement metadata stores intended coordinates for each word in word-list order.
 
-The game matches the exact target string while the player drags through adjacent cells in a straight horizontal, vertical, or diagonal line. All eight directions are supported. A selection must spell the target from its first letter to its last; reverse-order selections are not accepted.
+## Matching
+The player selects a straight contiguous line in one of eight directions. Letters must spell the target from first to last; reverse-order selections are not accepted.
 
-## Authoring rules
+## Validation
+After any word, clue, grid or placement change, audit all sheets.
 
-- Use one unique puzzle ID and title per sheet.
-- Include exactly ten distinct target words.
-- Keep each clue semantically useful: define the object, action, quality, or concept in simple natural English suitable for a young learner.
-- Avoid clues that merely disclose spelling mechanics (for example, first letter or number of letters).
-- Keep all grid letters uppercase A–Z.
-- Place every target as a contiguous straight line in one of the eight supported directions.
-- Check the entire grid for unintended additional occurrences of every target, not only the intended placement.
-- Keep the grid, word list, and any placement metadata synchronized if metadata is present.
+**Structure**
+- Exactly 50 puzzles with unique IDs and titles.
+- Exactly ten distinct targets per puzzle.
+- Exactly ten grid rows, each ten uppercase letters.
+- Exactly ten placement entries aligned with the word list.
 
-## Validation checklist
+**Placement**
+- Each target matches letters at its intended coordinates.
+- Each path is contiguous, straight and in one of eight directions.
+- Each target is selectable in forward order.
+- Scan the entire grid for every target; unintended additional occurrences can make selection ambiguous.
+- Check accidental substrings and overlaps, not only repeated placement metadata.
 
-Run a complete audit over all sheets after any grid or word-list change:
+**Content**
+- Apply [WORD_SELECTION_GUIDELINES.md](WORD_SELECTION_GUIDELINES.md) and [CLUE_WRITING_GUIDELINES.md](CLUE_WRITING_GUIDELINES.md).
+- Review collection-wide repeats, theme overlap and balance.
+- Confirm every clue is accurate, age-appropriate, semantic and unambiguous.
 
-1. 50 sheets total; unique IDs and titles.
-2. 10 distinct words per sheet.
-3. Every grid is exactly 10×10.
-4. Every target occurs in the grid in a selectable direction.
-5. Each target has exactly one selectable occurrence.
-6. Every clue describes its target accurately and at an appropriate reading level.
-7. No mechanical placeholder clues remain.
+Do not call the data fully validated while any structural, placement, duplication, balance or clue-quality issue remains. Record unresolved defects in [HANDOFF.md](../HANDOFF.md).
 
-A data change is not fully validated if any target has zero or multiple selectable occurrences.
+## Current audit baseline
+The current source has 50 sheets, 500 target entries and 500 clues. All sheets have ten words and 10×10 grids. No first-letter/letter-count mechanical clue templates remain.
 
-## Current audit note
-
-The current source contains 50 sheets, 500 clues, ten words per sheet, and 10×10 grids. The 500 clues do not contain the previously used mechanical first-letter/letter-count template. A grid-occurrence scan still finds additional occurrences for CAMPING: PACK and WOOD; BEACH: SAND; BUGS: BEE. These are unresolved content-quality issues.
+A grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE). The collection also has repeated targets across sheets; review them under the reuse policy. Cross-theme reuse is not automatically invalid.
