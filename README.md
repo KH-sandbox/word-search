@@ -6,7 +6,7 @@ A touch-first English word-search game for a young learner, designed primarily f
 **Repository:** https://github.com/KH-sandbox/word-search
 
 ## Features
-- Two learner modes: Da (10-year-old, 10 new sheets) and Ib (7-year-old, the existing 50 sheets). Each sheet has 10 target words and a 10×10 grid.
+- Two learner modes: Da (10-year-old, 50 sheets) and Ib (7-year-old, the existing 50 sheets). Each sheet has 10 target words and a 10×10 grid.
 - Meaning-based English clues; tap to reveal or hide the answer.
 - Drag from first letter to last in a straight line; eight directions are supported.
 - Confetti for correct answers; fanfare and looping fireworks on completion.
@@ -27,7 +27,7 @@ A touch-first English word-search game for a young learner, designed primarily f
 Static HTML, CSS and vanilla JavaScript; no build step or package installation. Serve the repository root with a static HTTP server to test Service Worker behavior.
 
 ## Learner modes
-- **Da:** 10-year-old mode with 10 sheets.
+- **Da:** 10-year-old mode with 50 sheets.
 - **Ib:** 7-year-old mode with the existing 50 sheets.
 - Switch with the Da / Ib control. The selected mode is remembered.
 - Progress, completion history and daily limit are independent for each mode.
