@@ -17,6 +17,19 @@ Each puzzle has a unique ID, title, ten word/clue pairs, a 10×10 uppercase grid
 ```
 The example shows the shape only. Each words array has exactly ten distinct targets. Each grid has ten strings of ten uppercase letters. Placement metadata stores intended coordinates for each word in word-list order.
 
+## Whole-grid placement distribution
+
+Place the ten target words across the entire 10×10 board rather than allowing them to cluster in one area or along a small number of edges. Apply these placement-balance rules to every sheet:
+
+- Divide the board into four 5×5 regions: upper-left, upper-right, lower-left and lower-right.
+- Classify each word by the midpoint of its placement path. Distribute those midpoints so that each region contains 2–3 words (a 3/3/2/2 split).
+- Use five diagonal placements, three horizontal placements and two vertical placements per sheet.
+- Avoid concentrating words near the top edge, right edge or any other single edge. The four-region distribution must remain balanced even when word lengths differ.
+- Keep placements spatially separated where possible. Avoid forming tight clusters; do not place several words in the same small area merely because their paths do not overlap.
+- Review the visual distribution after generation. If the board still looks clustered, reposition words and regenerate filler letters; passing structural checks alone is not sufficient.
+
+These are per-sheet layout requirements, not collection-wide averages. If a word list cannot satisfy them cleanly, revise the placements or rebuild the grid rather than silently relaxing the distribution.
+
 ## Matching
 The player selects a straight contiguous line in one of eight directions. Letters must spell the target from first to last; reverse-order selections are not accepted.
 
