@@ -6,7 +6,7 @@
 **Live site:** https://kh-sandbox.github.io/word-search/
 
 ## Product state
-Two modes: Da (10-year-old, 50 sheets) and Ib (7-year-old, 50 sheets). Each sheet has ten target words and a 10×10 grid. Target placements must be distributed across four 5×5 regions (2–3 path midpoints per region), with five diagonal, three horizontal and two vertical words; avoid edge concentration and tight clusters. Meaning-based English clues reveal/hide their answer on tap. Word selection uses eight straight-line directions and forward spelling order. Correct words trigger confetti; sheet completion triggers fanfare and looping fireworks. Sound can be toggled. Daily completion limit is five per mode. Da and Ib progress are stored independently in browser LocalStorage. Existing Ib progress key remains unchanged.
+Two modes: Da (10-year-old, 50 sheets) and Ib (7-year-old, 50 sheets). Each sheet has ten target words and a 10×10 grid. Target placements must be distributed across four 5×5 regions (2–3 path midpoints per region), with five diagonal, three horizontal and two vertical words; avoid edge concentration and tight clusters. Meaning-based English clues reveal/hide their answer on tap. Word selection uses eight straight-line directions and forward spelling order. Correct words trigger confetti; sheet completion triggers fanfare and looping fireworks. Sound can be toggled. Daily completion limit is three per mode; unfinished sheet progress is preserved and blocked until the next local day. Da and Ib progress are stored independently in browser LocalStorage. Existing Ib progress key remains unchanged.
 
 ## Learner modes and storage
 - Da: 50 sheets across science, nature, technology, geography, history, arts, language, community and everyday knowledge.
