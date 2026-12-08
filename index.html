@@ -185,9 +185,7 @@ function updateStats(){
   document.getElementById("totalCount").textContent=completedEntries().length;
   document.querySelectorAll("[data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
 }
-function switchMode(mode){if(mode===activeMode)return;activeMode=mode;localStorage.setItem("wordSearch.activeMode.v1",mode);PUZZLES=mode==="Da"?DA_PUZZLES:IB_PUZZLES;state=loadState();document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>switchMode(b.dataset.mode)));
-PUZZLES=activeMode==="Da"?DA_PUZZLES:IB_PUZZLES;
-if(!state.currentId||state.completed[state.currentId]){state.currentId=null;if(completedTodayCount()<DAILY_SHEET_LIMIT)chooseNext();else{saveState();render();}}else render();}
+function switchMode(mode){if(mode===activeMode)return;activeMode=mode;localStorage.setItem("wordSearch.activeMode.v1",mode);PUZZLES=mode==="Da"?DA_PUZZLES:IB_PUZZLES;state=loadState();if(!state.currentId||state.completed[state.currentId]){state.currentId=null;if(completedTodayCount()<DAILY_SHEET_LIMIT)chooseNext();else{saveState();render();}}else render();}
 function chooseNext(){
   if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;saveState();render();return;}
   const remaining=PUZZLES.filter(p=>!state.completed[p.id]);
@@ -478,6 +476,8 @@ function checkSelection(cells){
   }
   return true;
 }
+PUZZLES=activeMode==="Da"?DA_PUZZLES:IB_PUZZLES;
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>switchMode(b.dataset.mode)));
 if(!state.currentId||state.completed[state.currentId]){if(completedTodayCount()>=DAILY_SHEET_LIMIT){state.currentId=null;render();}else chooseNext();}else render();
 if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
