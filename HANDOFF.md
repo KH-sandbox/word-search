@@ -6,7 +6,7 @@
 **Live site:** https://kh-sandbox.github.io/word-search/
 
 ## Product state
-50 themed sheets; ten target words and a 10×10 grid per sheet. Meaning-based English clues reveal/hide their answer on tap. Word selection uses eight straight-line directions and forward spelling order. Correct words trigger confetti; sheet completion triggers fanfare and looping fireworks. Sound can be toggled. Daily completion limit is five. Progress is stored locally in the browser.
+Two modes: Da (10-year-old, 10 sheets) and Ib (7-year-old, existing 50 sheets). Each sheet has ten target words and a 10×10 grid. Meaning-based English clues reveal/hide their answer on tap. Word selection uses eight straight-line directions and forward spelling order. Correct words trigger confetti; sheet completion triggers fanfare and looping fireworks. Sound can be toggled. Daily completion limit is five per mode. Da and Ib progress are stored independently in browser LocalStorage. Existing Ib progress key remains unchanged.
 
 ## Documentation map
 - `README.md`: overview and entry points.
