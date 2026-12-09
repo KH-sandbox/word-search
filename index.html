@@ -40,18 +40,52 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}.complete-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto 0;max-width:700px;text-align:left}.complete-item{background:#f4f8ff;border:1px solid #e1eafa;border-radius:14px;padding:12px}.complete-item strong{display:block;margin-bottom:6px}.complete-item span{font-size:12px;color:#52627a;line-height:1.6}
 .fireworks-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden;z-index:30}
 
-/* Subtle visual distinction: bear illustration and warm colors for Da; panda illustration and green colors for Ib. */
-body[data-mode="Da"]{background:radial-gradient(circle at 8% 4%,#f7d49b 0,transparent 31%),radial-gradient(circle at 96% 18%,#c6e4c3 0,transparent 32%),radial-gradient(circle at 78% 92%,#f4dfb8 0,transparent 28%),#f4f0df}
-body[data-mode="Ib"]{background:radial-gradient(circle at 8% 4%,#d8f2c5 0,transparent 31%),radial-gradient(circle at 96% 18%,#c9e9df 0,transparent 32%),radial-gradient(circle at 78% 92%,#e5f1c9 0,transparent 28%),#eff7e9}
-body[data-mode="Da"] .brand{color:#87501f;text-shadow:2px 2px #fff,4px 4px 0 #e8c99f}
-body[data-mode="Ib"] .brand{color:#287b55;text-shadow:2px 2px #fff,4px 4px 0 #c8e5cf}
-body[data-mode="Da"] .mode-switch{background:#ead9c1}
-body[data-mode="Ib"] .mode-switch{background:#d9eadc}
+/* Clear mode identity through a coordinated palette across the whole play surface.
+   Da uses honey, cocoa and warm cream; Ib uses bamboo, jade and cool mint. */
+body[data-mode="Da"]{
+  --mode-accent:#a85f25;--mode-accent-dark:#784018;--mode-accent-soft:#f2d3a5;
+  --mode-panel:#fffaf0;--mode-panel-edge:#e7c28c;--mode-cell-a:#fff0d2;--mode-cell-b:#f8dfb8;
+  --mode-clue:#fff8e9;--mode-clue-edge:#e8cda6;--mode-number:#f0d2a5;
+  --mode-progress:#b87332;--mode-found:#d9efcf;--mode-found-ink:#315f35;
+  background:radial-gradient(ellipse at 8% 4%,#f4c77f 0,transparent 35%),radial-gradient(ellipse at 96% 18%,#e9c9a2 0,transparent 34%),radial-gradient(ellipse at 78% 92%,#f5dfb9 0,transparent 32%),#f3e6cf;
+}
+body[data-mode="Ib"]{
+  --mode-accent:#23764e;--mode-accent-dark:#145638;--mode-accent-soft:#a9d8ad;
+  --mode-panel:#f4fff5;--mode-panel-edge:#9acba6;--mode-cell-a:#dff3e2;--mode-cell-b:#cce9d2;
+  --mode-clue:#f0fbf1;--mode-clue-edge:#b7d9bd;--mode-number:#c5e5c9;
+  --mode-progress:#27845b;--mode-found:#bde8cd;--mode-found-ink:#145b3b;
+  background:radial-gradient(ellipse at 8% 4%,#a9dda0 0,transparent 35%),radial-gradient(ellipse at 96% 18%,#a8d9c6 0,transparent 34%),radial-gradient(ellipse at 78% 92%,#d4e9ae 0,transparent 32%),#dcefe0;
+}
+body[data-mode] .brand{color:var(--mode-accent-dark);text-shadow:2px 2px #fff,4px 4px 0 var(--mode-accent-soft)}
+body[data-mode] .panel{
+  background:var(--mode-panel);border:2px solid var(--mode-panel-edge);
+  border-top:6px solid var(--mode-accent);box-shadow:0 7px 0 color-mix(in srgb,var(--mode-accent) 24%,transparent),0 13px 26px #304b3520;
+}
+body[data-mode] .mode-switch{background:color-mix(in srgb,var(--mode-accent-soft) 62%,white);border:1px solid var(--mode-panel-edge)}
 .mode-switch button{min-width:82px;padding:9px 13px;font-size:14px}
-body[data-mode="Da"] .mode-switch button.selected{background:#98602e;color:#fff}
-body[data-mode="Ib"] .mode-switch button.selected{background:#27845b;color:#fff}
-body[data-mode="Da"] .stat strong{color:#98602e}
-body[data-mode="Ib"] .stat strong{color:#27845b}
+body[data-mode] .mode-switch button.selected{background:var(--mode-accent);color:#fff;box-shadow:0 3px 0 var(--mode-accent-dark)}
+body[data-mode] .stat{border-color:var(--mode-panel-edge);box-shadow:0 4px 0 color-mix(in srgb,var(--mode-accent) 22%,white)}
+body[data-mode] .stat strong{color:var(--mode-accent-dark)}
+body[data-mode] .tag{background:var(--mode-accent-soft);color:var(--mode-accent-dark)}
+body[data-mode] .progressbar{background:color-mix(in srgb,var(--mode-accent-soft) 42%,white);border:1px solid var(--mode-panel-edge)}
+body[data-mode] .progressbar span{background:linear-gradient(90deg,var(--mode-accent),var(--mode-accent-soft))}
+body[data-mode] .cell{background:var(--mode-cell-a);border-color:color-mix(in srgb,var(--mode-accent) 24%,white);box-shadow:0 2px 0 color-mix(in srgb,var(--mode-accent) 17%,white)}
+body[data-mode] .cell:nth-child(5n+2),body[data-mode] .cell:nth-child(5n+4){background:var(--mode-cell-b)}
+body[data-mode] .cell:nth-child(5n+3),body[data-mode] .cell:nth-child(5n){background:var(--mode-cell-a)}
+body[data-mode] .cell.preview{background:#ffe18a;border-color:#b97920;color:#57380b;box-shadow:0 0 0 2px #f7d69a}
+body[data-mode] .cell.found{background:var(--mode-found);border-color:var(--mode-accent);color:var(--mode-found-ink);box-shadow:inset 0 0 0 1px var(--mode-accent-soft)}
+body[data-mode] .clue{background:var(--mode-clue);border-color:var(--mode-clue-edge)}
+body[data-mode] .clue:focus-visible{outline-color:var(--mode-accent)}
+body[data-mode] .num{background:var(--mode-number);color:var(--mode-accent-dark);box-shadow:0 2px 0 color-mix(in srgb,var(--mode-accent) 25%,white)}
+body[data-mode] .answer{background:var(--mode-accent-soft);color:var(--mode-accent-dark)}
+body[data-mode] .clue.done{background:var(--mode-found);border-color:var(--mode-accent-soft)}
+body[data-mode] .clue.done p{color:var(--mode-found-ink)}
+body[data-mode] .next{background:linear-gradient(135deg,var(--mode-accent-soft),var(--mode-accent));color:#fff;box-shadow:0 8px 0 var(--mode-accent-dark),0 12px 24px color-mix(in srgb,var(--mode-accent) 25%,transparent)}
+body[data-mode] .next:active.ready{box-shadow:0 4px 0 var(--mode-accent-dark)}
+body[data-mode] .complete-item{background:var(--mode-clue);border-color:var(--mode-clue-edge)}
+body[data-mode] .footer{background:var(--mode-panel)}
+body[data-mode] .sound-toggle{border-color:var(--mode-panel-edge);color:var(--mode-accent-dark);box-shadow:0 3px 0 color-mix(in srgb,var(--mode-accent) 22%,white)}
+body[data-mode] .note{color:var(--mode-accent-dark)}
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
