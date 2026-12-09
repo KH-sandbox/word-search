@@ -265,7 +265,8 @@ function chooseNext(){
   if(dailyLimitReached()){render();return;}
   const remaining=PUZZLES.filter(p=>!state.completed[p.id]);
   if(!remaining.length){state.currentId=null;saveState();render();return;}
-  const p=remaining[Math.floor(Math.random()*remaining.length)];
+  // Always play the earliest unfinished sheet in the collection order.
+  const p=remaining[0];
   state.currentId=p.id;saveState();render();
 }
 function currentPuzzle(){return PUZZLES.find(p=>p.id===state.currentId);}
