@@ -39,6 +39,36 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 .next{border:0;border-radius:24px;padding:22px 64px;background:linear-gradient(135deg,#ffe45c,#ff9c45);color:#603800;font-weight:1000;font-size:clamp(26px,5vw,38px);letter-spacing:2px;box-shadow:0 8px 0 #e58a34,0 12px 24px #d77c3540;cursor:pointer}.next.ready{opacity:1;cursor:pointer}.next:active.ready{transform:translateY(4px);box-shadow:0 4px 0 #e58a34}.completion-next{display:flex;justify-content:center;align-items:center;width:100%;padding:26px 12px 36px}.completion-next .next{min-width:min(78vw,360px)}
 .complete{text-align:center;padding:32px 12px}.complete .emoji{font-size:58px}.complete h2{font-size:28px;margin:8px 0}.complete p{color:var(--muted)}.complete-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px auto 0;max-width:700px;text-align:left}.complete-item{background:#f4f8ff;border:1px solid #e1eafa;border-radius:14px;padding:12px}.complete-item strong{display:block;margin-bottom:6px}.complete-item span{font-size:12px;color:#52627a;line-height:1.6}
 .fireworks-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;overflow:hidden;z-index:30}
+
+/* Strongly separated learner identities: bear for Da, panda for Ib. */
+body[data-mode="Da"]{background:radial-gradient(circle at 8% 4%,#f7d49b 0,transparent 31%),radial-gradient(circle at 96% 18%,#c6e4c3 0,transparent 32%),radial-gradient(circle at 78% 92%,#f4dfb8 0,transparent 28%),#f4f0df}
+body[data-mode="Ib"]{background:radial-gradient(circle at 8% 4%,#d8f2c5 0,transparent 31%),radial-gradient(circle at 96% 18%,#c9e9df 0,transparent 32%),radial-gradient(circle at 78% 92%,#e5f1c9 0,transparent 28%),#eff7e9}
+body[data-mode="Da"] .brand{color:#87501f;text-shadow:2px 2px #fff,4px 4px 0 #e8c99f}
+body[data-mode="Ib"] .brand{color:#287b55;text-shadow:2px 2px #fff,4px 4px 0 #c8e5cf}
+body[data-mode="Da"] .mode-switch{background:#ead9c1}
+body[data-mode="Ib"] .mode-switch{background:#d9eadc}
+.mode-switch button{min-width:82px;padding:9px 13px;font-size:14px}
+body[data-mode="Da"] .mode-switch button.selected{background:#98602e;color:#fff}
+body[data-mode="Ib"] .mode-switch button.selected{background:#27845b;color:#fff}
+body[data-mode="Da"] .stat strong{color:#98602e}
+body[data-mode="Ib"] .stat strong{color:#27845b}
+.mode-identity{display:flex;align-items:center;gap:16px;margin:0 0 16px;padding:14px 20px;border:3px solid #fff;border-radius:24px;box-shadow:0 7px 0 var(--identity-shadow),0 12px 24px #40504018;min-height:112px;overflow:hidden}
+.mode-identity .mascot{font-size:clamp(52px,8vw,78px);line-height:1;filter:drop-shadow(0 4px 2px #00000016);flex:0 0 auto}
+.mode-identity .identity-copy{min-width:0}
+.mode-identity .identity-kicker{font-size:11px;font-weight:1000;letter-spacing:1.8px;text-transform:uppercase;opacity:.78}
+.mode-identity .identity-name{font-size:clamp(25px,4vw,34px);font-weight:1000;line-height:1.05;margin:3px 0 4px}
+.mode-identity .identity-note{font-size:13px;font-weight:750;opacity:.86}
+.mode-identity .identity-stamp{margin-left:auto;align-self:center;padding:8px 13px;border-radius:14px;font-size:12px;font-weight:1000;letter-spacing:.8px;white-space:nowrap;border:2px solid currentColor}
+body[data-mode="Da"] .mode-identity{background:linear-gradient(110deg,#fff0d8,#f0d7b4);color:#75451f;--identity-shadow:#dfc29a}
+body[data-mode="Ib"] .mode-identity{background:linear-gradient(110deg,#eff9df,#cfead7);color:#216b49;--identity-shadow:#b8d9bf}
+body[data-mode="Da"] .mode-identity .identity-stamp{background:#98602e;color:white;border-color:#98602e}
+body[data-mode="Ib"] .mode-identity .identity-stamp{background:#27845b;color:white;border-color:#27845b}
+body[data-mode="Da"] .panel{box-shadow:0 7px 0 #e8d8c1,0 12px 24px #76512a16}
+body[data-mode="Ib"] .panel{box-shadow:0 7px 0 #d5e8d4,0 12px 24px #315f4216}
+body[data-mode="Da"] .tag{background:#f8e4c4;color:#81501f}
+body[data-mode="Ib"] .tag{background:#dff1d9;color:#276c48}
+@media(max-width:520px){.mode-identity{gap:11px;padding:11px 13px;min-height:94px}.mode-identity .identity-stamp{font-size:10px;padding:6px 8px}.mode-identity .identity-note{font-size:11px}}
+
 .note{margin-top:12px;text-align:center;color:#8190a4;font-size:11px}
 @media(max-width:900px),(orientation:portrait){body{padding-left:9px;padding-right:9px}.app{padding-top:8px}.layout{grid-template-columns:1fr}.panel{border-radius:19px}.stats{width:100%}.stat{flex:1}.grid{gap:3px}.cell{border-radius:6px;font-size:clamp(13px,4.2vw,23px)}.clues{grid-template-columns:1fr 1fr}.clue{grid-template-columns:28px 1fr 17px;padding:8px;gap:6px}.num{width:26px;height:26px}.clue p{font-size:12px}.footer{position:sticky;bottom:0;background:#fffdf8;padding:9px 0}.tip{max-width:58%}}
 @media(max-width:390px){.clues{grid-template-columns:1fr}.stats{gap:6px}.stat{min-width:0;padding:7px}.cell{font-size:13px}}
@@ -64,8 +94,8 @@ h1{margin:0 0 4px;font-size:clamp(23px,3vw,32px);letter-spacing:-.5px} .subtitle
 <body>
 <div class="app">
 <header>
-  <div class="brand">🌟 WORD SEARCH ADVENTURE</div>
-  <div class="mode-switch" role="group" aria-label="Learner mode"><button type="button" data-mode="Da">Da</button><button type="button" data-mode="Ib">Ib</button></div>
+  <div class="brand" id="brandTitle">🐾 WORD SEARCH ADVENTURE</div>
+  <div class="mode-switch" role="group" aria-label="Learner mode"><button type="button" data-mode="Da" aria-label="Da, bear theme">🐻 Da</button><button type="button" data-mode="Ib" aria-label="Ib, panda theme">🐼 Ib</button></div>
   <div class="stats">
     <div class="stat"><small>Today</small><strong id="todayCount">0</strong></div>
     <div class="stat"><small>Total</small><strong id="totalCount">0</strong></div>
@@ -205,7 +235,15 @@ function completedTodayCount(){
   return Object.values(state.completed).filter(entry=>entry&&entry.date===today).length;
 }
 function dailyLimitReached(){return completedTodayCount()>=DAILY_SHEET_LIMIT;}
+function modeIdentityHtml(){
+  return activeMode==="Da"
+    ? '<section class="mode-identity" aria-label="Da bear mode"><div class="mascot" aria-hidden="true">🐻</div><div class="identity-copy"><div class="identity-kicker">BEAR ADVENTURE</div><div class="identity-name">Da’s Bear World</div><div class="identity-note">You are playing Da’s puzzles.</div></div><div class="identity-stamp">DA MODE</div></section>'
+    : '<section class="mode-identity" aria-label="Ib panda mode"><div class="mascot" aria-hidden="true">🐼</div><div class="identity-copy"><div class="identity-kicker">PANDA ADVENTURE</div><div class="identity-name">Ib’s Panda World</div><div class="identity-note">You are playing Ib’s puzzles.</div></div><div class="identity-stamp">IB MODE</div></section>';
+}
 function updateStats(){
+  document.body.dataset.mode=activeMode;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",activeMode==="Da"?"#f4dfc0":"#dff1df");
+  document.getElementById("brandTitle").textContent=activeMode==="Da"?"🐻 BEAR WORD SEARCH":"🐼 PANDA WORD SEARCH";
   document.getElementById("todayCount").textContent=completedTodayCount();
   document.getElementById("totalCount").textContent=completedEntries().length;
   document.querySelectorAll("[data-mode]").forEach(b=>{const on=b.dataset.mode===activeMode;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
@@ -224,7 +262,7 @@ function render(){
   const main=document.getElementById("main");
   const puzzle=currentPuzzle();
   if(dailyLimitReached()){
-    main.innerHTML='<section class="panel complete"><div class="emoji">🌟</div><h2>Great work today!</h2><p>You have completed '+DAILY_SHEET_LIMIT+' sheets in '+activeMode+' mode today. Come back tomorrow for more!</p><p>Your unfinished sheet progress is saved. You can continue tomorrow.</p></section>';
+    main.innerHTML=modeIdentityHtml()+'<section class="panel complete"><div class="emoji">🌟</div><h2>Great work today!</h2><p>You have completed '+DAILY_SHEET_LIMIT+' sheets in '+activeMode+' mode today. Come back tomorrow for more!</p><p>Your unfinished sheet progress is saved. You can continue tomorrow.</p></section>';
     return;
   }
   if(!puzzle){
@@ -233,7 +271,7 @@ function render(){
       const wordList=words.map(x=>x.word).join(" · ")||"Completed";
       return '<div class="complete-item"><strong>'+p.title+'</strong><span>'+wordList+'</span></div>';
     }).join("");
-    main.innerHTML='<section class="panel complete"><div class="emoji">🏆🎆</div><h2>You found every word!</h2><p>All '+PUZZLES.length+' sheets are complete. Your progress is saved on this device.</p><div class="complete-list">'+summary+'</div></section>';
+    main.innerHTML=modeIdentityHtml()+'<section class="panel complete"><div class="emoji">🏆🎆</div><h2>You found every word!</h2><p>All '+PUZZLES.length+' sheets are complete. Your progress is saved on this device.</p><div class="complete-list">'+summary+'</div></section>';
     return;
   }
   const found=(state.completed[puzzle.id]&&state.completed[puzzle.id].words)||state.progress[puzzle.id]||[];
@@ -248,7 +286,7 @@ function render(){
     const done=found.some(entry=>entry.word===word);
     return '<button type="button" class="clue'+(done?' done':'')+'" aria-expanded="false" aria-label="Hint '+(i+1)+': '+clue+'. Tap to reveal the answer."><span class="num">'+(i+1)+'</span><p>'+clue+'<span class="answer">'+word+'</span></p><span class="check">'+(done?'✓':'')+'</span></button>';
   }).join("");
-  main.innerHTML='<section class="layout">'+
+  main.innerHTML=modeIdentityHtml()+'<section class="layout">'+
     '<div class="panel"><div class="topline"><span class="tag">SHEET '+(PUZZLES.indexOf(puzzle)+1)+' / '+PUZZLES.length+'</span><span class="progress">'+count+' / 10 FOUND</span></div>'+
     '<div class="progressbar"><span style="width:'+(count*10)+'%"></span></div><h1>'+({"ANIMALS":"🐾 ","FOOD":"🍓 ","HOME & SCHOOL":"🏡 ","NATURE & WEATHER":"🌈 "}[puzzle.title]||"⭐ ")+puzzle.title+'</h1><p class="subtitle">Find all 10 hidden words!</p><div class="grid" id="letterGrid" role="grid" aria-label="Word search letter grid">'+gridHtml+'</div><div class="feedback" id="feedback" aria-live="polite">Drag from the first letter to the last.</div></div>'+
     '<div class="panel"><div class="hint-head"><h2>🔎 CLUES</h2><span>'+count+' FOUND</span></div><div class="clues">'+clues+'</div>'+
