@@ -1,7 +1,7 @@
 # Puzzle Data Format and Validation
 
 ## Source location
-Ib puzzle data is in `index.html`: the first four sheets plus 46 `EXTRA_PUZZLES` are assembled as `IB_PUZZLES`. Da word/clue sets and deterministic seeded grid generation are in `da-puzzles.js`; the generated grid is reproducible and checked for exactly one occurrence of each target.
+Ib puzzle data is in `index.html`: the first four sheets plus 47 `EXTRA_PUZZLES` are assembled as `IB_PUZZLES`. Da word/clue sets and deterministic seeded grid generation are in `da-puzzles.js`; the generated grid is reproducible and checked for exactly one occurrence of each target.
 
 Each puzzle has a unique ID, title, ten word/clue pairs, a 10×10 uppercase grid and placement metadata.
 
@@ -37,7 +37,7 @@ The player selects a straight contiguous line in one of eight directions. Letter
 After any word, clue, grid or placement change, audit all sheets.
 
 **Structure**
-- Ib and Da each have 50 puzzles; IDs are unique within each collection.
+- Ib and Da each have 51 puzzles; IDs are unique within each collection.
 - Exactly ten distinct targets per puzzle.
 - Exactly ten grid rows, each ten uppercase letters.
 - Exactly ten placement entries aligned with the word list.
@@ -57,6 +57,6 @@ After any word, clue, grid or placement change, audit all sheets.
 Do not call the data fully validated while any structural, placement, duplication, balance or clue-quality issue remains. Record unresolved defects in [HANDOFF.md](../HANDOFF.md).
 
 ## Current audit baseline
-Ib and Da each have 50 sheets, 500 target entries and 500 clues. All sheets have ten words and 10×10 grids. Da's seeded generator was exercised for all 50 sheets; every target appears exactly once. Da includes nine cross-sheet repeated terms used in distinct contexts: BALANCE, COMPASS, CONDUCTOR, FRICTION, JOINT, MINERAL, PATTERN, PREDATOR and SYMMETRY. No first-letter/letter-count mechanical clue templates remain.
+Ib and Da each have 51 sheets, 510 target entries and 510 clues. All sheets have ten words and 10×10 grids. The new Minecraft sheet in each collection has been checked for ten distinct targets, intended-coordinate matches, the 5 diagonal / 3 horizontal / 2 vertical mix, balanced midpoint regions and exactly one whole-grid occurrence per target. The 50 existing Da sheets retain their original deterministic seeded generation; their IDs are preserved. Da includes nine cross-sheet repeated terms used in distinct contexts: BALANCE, COMPASS, CONDUCTOR, FRICTION, JOINT, MINERAL, PATTERN, PREDATOR and SYMMETRY. No first-letter/letter-count mechanical clue templates remain.
 
 A grid scan found unintended additional occurrences: CAMPING (PACK and WOOD), BEACH (SAND), BUGS (BEE). The collection also has repeated targets across sheets; review them under the reuse policy. Cross-theme reuse is not automatically invalid.
