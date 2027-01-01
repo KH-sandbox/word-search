@@ -16,7 +16,7 @@ Read this file and [README.md](README.md), then consult the relevant documents: 
 - Every clue must explain meaning. First-letter, letter-count, spelling-pattern and generic category-only clues are not acceptable. Distribute each sheet's ten target words across all four grid regions and use the required 5 diagonal / 3 horizontal / 2 vertical placement mix; do not accept a technically valid but visibly clustered board.
 
 ## Product invariants
-- Preserve the separate collections: Da has 50 sheets for a 10-year-old; Ib has 50 sheets for a 7-year-old. Each sheet has ten distinct targets and a 10×10 grid.
+- Preserve the separate collections: Da has 51 sheets for a 10-year-old; Ib has 51 sheets for a 7-year-old. Each sheet has ten distinct targets and a 10×10 grid.
 - Word selection is a straight line in one of eight directions, from first letter to last; reverse-order matching is unsupported.
 - Preserve independent progress: Ib uses `wordSearchAdventure.v1`; Da uses `wordSearchAdventure.da.v1`; selected mode uses `wordSearch.activeMode.v1`. Never overwrite, merge or reset either profile when switching modes. Keep `wordSearch.soundEnabled.v1` unchanged.
 - Daily limit: three completed sheets per learner mode, based on device-local calendar date. Enforce the cap on startup, mode switch, grid interaction and next-sheet navigation; preserve unfinished progress when blocked.
