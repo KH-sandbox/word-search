@@ -262,6 +262,8 @@ function updateStats(){
 }
 function switchMode(mode){if(mode===activeMode)return;activeMode=mode;localStorage.setItem("wordSearch.activeMode.v1",mode);PUZZLES=mode==="Da"?DA_PUZZLES:IB_PUZZLES;state=loadState();if(dailyLimitReached()){render();return;}if(!state.currentId||state.completed[state.currentId]){state.currentId=null;chooseNext();}else render();}
 function chooseNext(){
+  // Stop any remaining completion fireworks before switching to another sheet.
+  if(stopActiveFireworks)stopActiveFireworks();
   if(dailyLimitReached()){render();return;}
   const remaining=PUZZLES.filter(p=>!state.completed[p.id]);
   if(!remaining.length){state.currentId=null;saveState();render();return;}
